@@ -1,0 +1,28 @@
+/* The shared map: full bleed behind everything, under the status bar.
+ * Doubled class: MapLibre's own CSS sets .maplibregl-map { position: relative } on this element. */
+.ms-stage.ms-stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-map);
+  background: var(--map-sea);
+  overflow: hidden;
+}
+/* Space behind the globe: the engine sets data-space on the container (map/space.ts).
+ * Dark: near-black with our own star field (--ms-stars, a data URL drawn once). Pale: the Map
+ * mode in the light theme. The visa globe has no night side; a flat map keeps the sea colour. */
+.ms-stage.ms-stage[data-space="dark"] {
+  background-color: #05070b;
+  background-image: var(--ms-stars, none);
+  background-size: 100% 100%;
+}
+.ms-stage.ms-stage[data-space="pale"] {
+  background: linear-gradient(#eef1f5, #dfe4ea);
+}
+.ms-stage--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* MapLibre's canvas: no focus ring flash on tap; keyboard focus keeps the ring. */
+.ms-stage .maplibregl-canvas:focus:not(:focus-visible) {
+  outline: none;
+}

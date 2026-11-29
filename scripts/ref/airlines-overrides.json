@@ -1,0 +1,24 @@
+[
+  { "icao": "AIQ", "iata": "FD", "name": "Thai AirAsia", "country": "Thailand" },
+  { "icao": "CES", "iata": "MU", "name": "China Eastern Airlines", "country": "China" },
+  {
+    "icao": "CRK",
+    "iata": "HX",
+    "name": "Hong Kong Airlines",
+    "country": "Hong Kong SAR of China"
+  },
+  { "icao": "CSN", "iata": "CZ", "name": "China Southern Airlines", "country": "China" },
+  { "icao": "CXA", "iata": "MF", "name": "Xiamen Airlines", "country": "China" },
+  { "icao": "GFA", "iata": "GF", "name": "Gulf Air", "country": "Bahrain" },
+  { "icao": "HKE", "iata": "UO", "name": "HK Express", "country": "Hong Kong SAR of China" },
+  { "icao": "IGO", "iata": "6E", "name": "IndiGo", "country": "India" },
+  { "icao": "JST", "iata": "JQ", "name": "Jetstar Airways", "country": "Australia" },
+  { "icao": "KLM", "iata": "KL", "name": "KLM Royal Dutch Airlines", "country": "Netherlands" },
+  { "icao": "LNK", "iata": "4Z", "name": "Airlink", "country": "South Africa" },
+  { "icao": "MXD", "iata": "OD", "name": "Batik Air Malaysia", "country": "Malaysia" },
+  { "icao": "NSZ", "iata": "D8", "name": "Norwegian Air Sweden", "country": "Sweden" },
+  { "icao": "PGT", "iata": "PC", "name": "Pegasus Airlines", "country": "Turkey" },
+  { "icao": "TKJ", "iata": "VF", "name": "AJet", "country": "Turkey" },
+  { "icao": "TRA", "iata": "HV", "name": "Transavia Airlines", "country": "Netherlands" },
+  { "icao": "VAG", "iata": "VU", "name": "Vietravel Airlines", "country": "Vietnam" }
+]

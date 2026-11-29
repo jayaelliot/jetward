@@ -1,0 +1,306 @@
+/* Tab bar and add button: glass, on one baseline above the home indicator. */
+.sh-tabbar,
+.sh-add {
+  position: fixed;
+  z-index: var(--z-chrome);
+  bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) - 12px));
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out),
+    visibility 0s linear 0s;
+}
+/* On a flight: slide down 24 px and fade over 200 ms, then leave hit-testing. */
+.sh-chrome--hidden {
+  opacity: 0;
+  translate: 0 24px;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity calc(var(--dur-fast) * 0.7) var(--ease-out),
+    translate calc(var(--dur-fast) * 0.7) var(--ease-out),
+    visibility 0s linear calc(var(--dur-fast) * 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-tabbar,
+  .sh-add,
+  .sh-chrome--hidden {
+    translate: none;
+  }
+}
+.sh-tabbar {
+  left: 14px;
+  right: 84px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 62px;
+  padding: 4px;
+  border-radius: 31px;
+}
+.sh-add.ui-glassbtn {
+  position: fixed;
+  right: 14px;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out),
+    visibility 0s linear 0s;
+}
+.sh-add.ui-glassbtn.sh-chrome--hidden {
+  transition:
+    opacity calc(var(--dur-fast) * 0.7) var(--ease-out),
+    translate calc(var(--dur-fast) * 0.7) var(--ease-out),
+    visibility 0s linear calc(var(--dur-fast) * 0.7);
+}
+@media (max-width: 359px) {
+  .sh-tabbar {
+    right: 80px;
+  }
+}
+
+.sh-tab {
+  position: relative; /* above the lens */
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 27px;
+  font-size: calc(11 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 240ms var(--ease-in-out),
+    color 240ms var(--ease-in-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.sh-tab:active {
+  transform: scale(0.97);
+}
+.sh-tab[aria-current="page"] {
+  color: var(--accent-text);
+}
+@media (hover: hover) {
+  .sh-tab:not([aria-current="page"]):hover {
+    color: var(--ink);
+  }
+}
+.sh-tab:focus-visible {
+  outline-offset: -2px;
+}
+.sh-tab__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-tab {
+    transition: none;
+  }
+}
+[data-type="ax"] .sh-tab__label {
+  display: none;
+}
+
+/* Wide layout: both float at the bottom of the left panel, inside its width. */
+@media (min-width: 720px) {
+  .sh-tabbar,
+  .sh-add {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .sh-tabbar {
+    left: calc(24px + env(safe-area-inset-left, 0px));
+    right: auto;
+    width: calc(var(--panel-w) - 24px - 62px - 10px);
+  }
+  .sh-add.ui-glassbtn {
+    left: calc(12px + env(safe-area-inset-left, 0px) + var(--panel-w) - 12px - 62px);
+    right: auto;
+  }
+}
+
+/* Tab pages (Settings): no panel, so the bar and the add button float together at the
+ * bottom centre: 360 + 10 + 62 = 432 wide. */
+@media (min-width: 720px) {
+  .sh-frame--page .sh-tabbar {
+    left: calc(50% - 216px);
+    width: 360px;
+  }
+  .sh-frame--page .sh-add.ui-glassbtn {
+    left: calc(50% + 154px);
+  }
+}
+
+/* ---- Liquid glass ----
+ * A PWA cannot refract (WebKit has no SVG filters in backdrop-filter), so this is the part that CSS
+ * can do: a thinner, brighter, more saturated pane; a specular rim that is bright on two corners;
+ * and a glass lens under the selected tab that slides with a springy overshoot, grows under a
+ * finger and can be dragged between tabs (TabBar.tsx). Colours come from existing tokens. */
+.sh-tabbar {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sh-lens {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  height: calc(100% - 8px);
+  border-radius: 27px;
+  pointer-events: none;
+  --lens-x: calc(var(--i, 0) * 100%);
+  transform: translateX(var(--lens-x)) scale(1);
+  transition:
+    transform 520ms cubic-bezier(0.3, 1.45, 0.45, 1),
+    background-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.sh-lens--none {
+  opacity: 0;
+}
+.sh-tabbar.is-pressed .sh-lens {
+  transform: translateX(var(--lens-x)) scale(1.16, 1.22);
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+  transition:
+    transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    background-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+.sh-tabbar.is-dragging .sh-lens {
+  transition:
+    transform 0s,
+    background-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-lens,
+  .sh-tabbar.is-pressed .sh-lens {
+    transition: none;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (prefers-contrast: no-preference) and (not (prefers-reduced-transparency: reduce)) {
+    .sh-tabbar.ui-glass,
+    .sh-add.ui-glass {
+      /* Clearer pane than the shared 80% fill: the map shows through, lifted and saturated. */
+      background-color: light-dark(
+        color-mix(in srgb, var(--raised) 52%, transparent),
+        color-mix(in srgb, var(--glass-solid) 46%, transparent)
+      );
+      -webkit-backdrop-filter: blur(6px) saturate(1.9) brightness(1.04);
+      backdrop-filter: blur(6px) saturate(1.9) brightness(1.04);
+      box-shadow:
+        var(--shadow-2),
+        inset 0 0 0 0.5px var(--glass-edge),
+        inset 0 1px 1px
+        light-dark(
+          color-mix(in srgb, var(--raised) 90%, transparent),
+          color-mix(in srgb, var(--ink) 28%, transparent)
+        ),
+        inset 0 -8px 14px -10px
+        light-dark(
+          color-mix(in srgb, var(--raised) 80%, transparent),
+          color-mix(in srgb, var(--ink) 10%, transparent)
+        );
+    }
+    /* Specular rim: a 1.5 px gradient edge, bright at the top left and bottom right. */
+    .sh-tabbar.ui-glass::before,
+    .sh-add.ui-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        light-dark(var(--raised), color-mix(in srgb, var(--ink) 70%, transparent)) 0%,
+        transparent 32%,
+        transparent 66%,
+        light-dark(
+            color-mix(in srgb, var(--raised) 85%, transparent),
+            color-mix(in srgb, var(--ink) 38%, transparent)
+          )
+          100%
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    }
+    .sh-lens {
+      background: linear-gradient(
+        180deg,
+        light-dark(
+          color-mix(in srgb, var(--raised) 85%, transparent),
+          color-mix(in srgb, var(--ink) 20%, transparent)
+        ),
+        light-dark(
+          color-mix(in srgb, var(--raised) 35%, transparent),
+          color-mix(in srgb, var(--ink) 7%, transparent)
+        )
+      );
+      box-shadow:
+        inset 0 0 0 0.5px
+        light-dark(var(--glass-edge), color-mix(in srgb, var(--ink) 22%, transparent)),
+        inset 0 1.5px 1px light-dark(var(--raised), color-mix(in srgb, var(--ink) 30%, transparent)),
+        0 3px 10px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.35));
+    }
+    .sh-tabbar.is-pressed .sh-lens {
+      background: linear-gradient(
+        180deg,
+        light-dark(
+          color-mix(in srgb, var(--raised) 75%, transparent),
+          color-mix(in srgb, var(--ink) 26%, transparent)
+        ),
+        light-dark(
+          color-mix(in srgb, var(--raised) 22%, transparent),
+          color-mix(in srgb, var(--ink) 9%, transparent)
+        )
+      );
+      box-shadow:
+        inset 0 0 0 0.5px
+        light-dark(var(--glass-edge), color-mix(in srgb, var(--ink) 28%, transparent)),
+        inset 0 1.5px 1px light-dark(var(--raised), color-mix(in srgb, var(--ink) 38%, transparent)),
+        0 8px 22px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
+    }
+    /* The add button swells and brightens under a finger, like the lens. */
+    .sh-add.ui-glass:active {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* WebGL edge light (rim-glass.ts): once the canvas has drawn, it replaces the CSS specular rim and
+ * the two inset highlights. The shadow and the 0.5 px edge ring stay, so the CSS version remains
+ * the fallback and nothing doubles. Three classes, to beat the block above. */
+.sh-tabbar__rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sh-tabbar.ui-glass.is-rim {
+  box-shadow:
+    var(--shadow-2),
+    inset 0 0 0 0.5px var(--glass-edge);
+}
+.sh-tabbar.ui-glass.is-rim::before {
+  display: none;
+}

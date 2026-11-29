@@ -1,0 +1,125 @@
+/*
+ * Flight profile. Four numbers in a 2 × 2 grid, then the altitude profile:
+ * a quiet accent line over a faint fill, dashed where the recording has a hole (as on the map).
+ * The scrubber is a native range input stretched invisibly over the plot, so touch, mouse and
+ * keyboard all work; the visible cursor is a hairline with a dot riding the line.
+ */
+.pf {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 12px;
+}
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin: 0;
+}
+.pf-stat {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pf-stat dt {
+  color: var(--ink-2);
+}
+.pf-stat dd {
+  display: grid;
+  margin: 0;
+}
+.pf-stat__value {
+  font-size: calc(20 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.pf-stat__note {
+  color: var(--ink-2);
+}
+
+.pf-chart {
+  margin-top: 14px;
+  padding-top: 12px;
+  box-shadow: inset 0 0.5px 0 var(--hairline);
+}
+.pf-readout {
+  min-height: 1.4em;
+  margin-bottom: 6px;
+  color: var(--ink-2);
+}
+.pf-plot {
+  position: relative;
+  height: 84px;
+}
+.pf-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pf-area {
+  fill: var(--accent-tint);
+  stroke: none;
+}
+.pf-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.pf-line--gap {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  stroke-linecap: butt;
+}
+.pf-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--ink-3);
+  pointer-events: none;
+}
+.pf-cursor::after {
+  content: "";
+  position: absolute;
+  top: var(--y);
+  left: -5.5px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--accent);
+  box-sizing: border-box;
+}
+.pf-scrub {
+  position: absolute;
+  inset: -8px 0;
+  width: 100%;
+  height: calc(100% + 16px);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.pf-plot:has(.pf-scrub:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.pf-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}

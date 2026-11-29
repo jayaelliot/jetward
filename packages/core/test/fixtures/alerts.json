@@ -1,0 +1,777 @@
+[
+  {
+    "fn": "detectChanges",
+    "name": "first sight: baseline only, no alerts",
+    "input": {
+      "prev": null,
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "25 min delay vs last notified",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800,
+            "estimated": 1793886300
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700,
+            "estimated": 1793890200
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "delay",
+          "text": "delayed, departs 14:45 AMS (+25 min)",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793886300,
+        "arr": 1793890200,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "a 4 min drift is not alerted and keeps the notified value",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800,
+            "estimated": 1793885040
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "drifts add up: 4 min notified-relative becomes 6 min",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800,
+            "estimated": 1793885160
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "delay",
+          "text": "delayed, departs 14:26 AMS (+6 min)",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793885160,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "gate and terminal published",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": "2",
+        "depGate": "D7",
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "gate",
+          "text": "terminal 2, gate D7 AMS",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": "D7",
+        "depTerminal": "2",
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "gate change names the old gate",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": "D7",
+        "depTerminal": "2",
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": "2",
+        "depGate": "D9",
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "gate",
+          "text": "gate D9 (was D7) AMS",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": "D9",
+        "depTerminal": "2",
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "cancelled is urgent",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "cancelled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "cancelled",
+          "text": "cancelled",
+          "urgent": true
+        }
+      ],
+      "next": {
+        "status": "cancelled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "took off (fresh ADS-B report)",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "departed",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800,
+            "actual": 1793885100
+          },
+          "rwyDep": {
+            "actual": 1793886000
+          },
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793886060,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "took_off",
+          "text": "took off 14:40 AMS",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "departed",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": true,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "late took-off report (ADS-B fallback) is recorded but not pushed",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "departed",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {
+            "actual": 1793886000
+          },
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793888800,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [],
+      "next": {
+        "status": "departed",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": true,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "landed and belt in one poll",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": true,
+        "landed": false,
+        "beforeArrivalSent": true,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "landed",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {
+            "actual": 1793886000
+          },
+          "rwyArr": {
+            "actual": 1793888940
+          },
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": "7",
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793889000,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London"
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "landed",
+          "text": "landed 14:29 LHR",
+          "urgent": false
+        },
+        {
+          "kind": "belt",
+          "text": "baggage belt 7 LHR",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "landed",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": "7",
+        "tookOff": true,
+        "landed": true,
+        "beforeArrivalSent": true,
+        "inboundLate": null
+      }
+    }
+  },
+  {
+    "fn": "detectChanges",
+    "name": "inbound aircraft late enough to delay us",
+    "input": {
+      "prev": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": null
+      },
+      "state": {
+        "status": "scheduled",
+        "times": {
+          "gateDep": {
+            "firstSeen": 1793884800,
+            "scheduled": 1793884800
+          },
+          "rwyDep": {},
+          "rwyArr": {},
+          "gateArr": {
+            "scheduled": 1793888700
+          }
+        },
+        "depTerminal": null,
+        "depGate": null,
+        "arrTerminal": null,
+        "arrGate": null,
+        "arrBelt": null,
+        "aircraftType": "E190",
+        "tail": "PH-EZA"
+      },
+      "ctx": {
+        "now": 1793881200,
+        "originIata": "AMS",
+        "destIata": "LHR",
+        "originTz": "Europe/Amsterdam",
+        "destTz": "Europe/London",
+        "inboundArr": 1793884200
+      }
+    },
+    "expected": {
+      "changes": [
+        {
+          "kind": "inbound_late",
+          "text": "inbound aircraft late, arrives 14:10 AMS",
+          "urgent": false
+        }
+      ],
+      "next": {
+        "status": "scheduled",
+        "dep": 1793884800,
+        "arr": 1793888700,
+        "depGate": null,
+        "depTerminal": null,
+        "arrBelt": null,
+        "tookOff": false,
+        "landed": false,
+        "beforeArrivalSent": false,
+        "inboundLate": 1500
+      }
+    }
+  },
+  {
+    "fn": "formatAlert",
+    "name": "two changes in one push",
+    "input": {
+      "label": "KL 1521",
+      "changes": [
+        {
+          "kind": "delay",
+          "text": "delayed, departs 14:45 AMS (+25 min)",
+          "urgent": false
+        },
+        {
+          "kind": "gate",
+          "text": "gate D7 AMS",
+          "urgent": false
+        }
+      ]
+    },
+    "expected": {
+      "title": "KL 1521",
+      "body": "Delayed, departs 14:45 AMS (+25 min) \u00b7 gate D7 AMS",
+      "ttl": 7200,
+      "urgent": false,
+      "kinds": ["delay", "gate"]
+    }
+  },
+  {
+    "fn": "formatAlert",
+    "name": "friend push with landed keeps 12 h",
+    "input": {
+      "label": "KL 1521",
+      "firstName": "Ada",
+      "changes": [
+        {
+          "kind": "landed",
+          "text": "landed 14:29 LHR",
+          "urgent": false
+        }
+      ]
+    },
+    "expected": {
+      "title": "Ada: KL 1521",
+      "body": "Landed 14:29 LHR",
+      "ttl": 43200,
+      "urgent": false,
+      "kinds": ["landed"]
+    }
+  }
+]

@@ -1,0 +1,564 @@
+/* Boarding pass: one object in two pieces on --card. Tokens only. */
+
+.bp-stage {
+  filter: var(--pass-shadow);
+}
+
+/* ---- The flip ---- */
+.bp-3d {
+  perspective: 1400px;
+}
+.bp-flipper {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-flip) var(--ease-out);
+}
+.bp-flipper--back {
+  transform: rotateY(180deg);
+}
+.bp-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.bp-face--back {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-flipper,
+  .bp-flipper--back,
+  .bp-face--back {
+    transform: none;
+    transition: none;
+  }
+  .bp-face {
+    transition: opacity 200ms ease;
+  }
+  .bp-face--back,
+  .bp-flipper--back .bp-face--front {
+    opacity: 0;
+  }
+  .bp-flipper--back .bp-face--back {
+    opacity: 1;
+  }
+}
+
+/* ---- Two pieces with notches at the joint: masks cut them, so they can never drift ---- */
+.bp-main,
+.bp-stub {
+  --notch: 12px;
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+}
+.bp-main {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-object) var(--r-object) var(--r-joint) var(--r-joint);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.bp-stub {
+  border-radius: var(--r-joint) var(--r-joint) var(--r-object) var(--r-object);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+/* The tear line: fine dots on the card colour between the notches. */
+.bp-tear {
+  height: 2px;
+  margin: 0 20px;
+  background-color: var(--card);
+  background-image: radial-gradient(
+    circle 1px,
+    color-mix(in srgb, var(--ink) 28%, transparent) 98%,
+    #0000
+  );
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* ---- Head ---- */
+.bp-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 20px;
+  overflow: hidden;
+  border-bottom: 0.5px solid var(--hairline);
+}
+.bp-head > :not(svg) {
+  position: relative;
+  min-width: 0;
+}
+.bp-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  opacity: 0.09;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 80%);
+  mask-image: linear-gradient(to left, #000 10%, transparent 80%);
+}
+.bp-flight {
+  font-size: calc(20 * var(--px));
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.016em;
+  outline: none;
+}
+.bp-sub {
+  margin-top: 1px;
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.bp-head__date {
+  flex: none;
+  text-align: right;
+}
+.bp-date {
+  font-size: calc(15 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+/* ---- Route: the arc in its own row, then the codes ---- */
+.bp-route {
+  padding: 10px 20px 0;
+}
+.bp-arc {
+  display: block;
+  width: 100%;
+  height: 34px;
+  overflow: visible;
+}
+.bp-arc__todo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 30%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+.bp-arc__done {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-dasharray 700ms var(--ease-out);
+}
+.bp-arc__dot {
+  fill: var(--card);
+  stroke: color-mix(in srgb, var(--ink) 55%, transparent);
+  stroke-width: 1.5;
+}
+.bp-arc__plane {
+  fill: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-arc__done {
+    transition: none;
+  }
+}
+.bp-codes {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.bp-codes > div {
+  min-width: 0;
+}
+.bp-codes__end {
+  text-align: right;
+}
+.bp-iata {
+  display: inline-block;
+  font-size: clamp(calc(40 * var(--px-cap)), 13vw, calc(52 * var(--px-cap)));
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.bp-city {
+  margin-top: 6px;
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.bp-city--bad {
+  color: var(--bad);
+}
+
+/* ---- Times ---- */
+.bp-times {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 18px;
+  container-type: inline-size;
+}
+.bp-t {
+  min-width: 0;
+}
+.bp-t--end {
+  text-align: right;
+}
+.bp-t__val {
+  font-size: calc(28 * var(--px-cap));
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bp-t__val--late > span:not(.vh) {
+  color: var(--warn);
+}
+.bp-t__val--muted {
+  color: var(--ink-2);
+}
+.bp-t__was {
+  margin-right: 6px;
+  font-size: calc(17 * var(--px));
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+/* Narrow pass (320 pt phones): a replaced time moves above the new one instead of beside it. */
+@container (max-width: 300px) {
+  .bp-t__was {
+    display: block;
+    margin: 0 0 2px;
+  }
+}
+.bp-t__label {
+  margin-top: 5px;
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* ---- Fields: columns sized to content, the last right-aligned ---- */
+.bp-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 14px 20px 16px;
+  border-top: 0.5px solid var(--hairline);
+}
+.bp-fields--none {
+  display: block;
+  font-size: calc(15 * var(--px));
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.bp-field {
+  min-width: 0;
+}
+.bp-field:last-child {
+  text-align: right;
+}
+.bp-field dt,
+.bp-grid dt {
+  color: var(--ink-2);
+}
+.bp-v {
+  margin-top: 3px;
+  font-size: calc(20 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bp-v--gate,
+.bp-v--changed {
+  font-weight: 700;
+}
+.bp-v--changed {
+  color: var(--warn);
+}
+.bp-v--missing {
+  color: var(--ink-2);
+}
+.bp-new {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 4px;
+  border-radius: 4px;
+  vertical-align: 3px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: calc(11 * var(--px));
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.bp-was {
+  margin-top: 2px;
+  font-size: calc(11 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* ---- Aircraft line and the flip button ---- */
+.bp-aircraft {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 0 20px 6px;
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.bp-aircraft b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.bp-flipbtn {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0 20px 6px;
+  color: var(--accent-text);
+  font-size: calc(15 * var(--px));
+  line-height: 1.3;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-press) var(--ease-out);
+}
+.bp-flipbtn--flush {
+  margin: 0;
+}
+.bp-flipbtn:active {
+  opacity: 0.6;
+}
+.bp-endpad {
+  height: 14px;
+}
+
+/* ---- Back: your booking ---- */
+/* The back keeps the front's height (both faces share one grid cell). Its three bands mirror the
+ * front: the fields centred where the route sits, then a hairline and the lock line where the
+ * aircraft line sits, then the buttons on the tear line where the flip button sits. */
+.bp-back {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.bp-back__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+.bp-lock {
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px 10px;
+  border-top: 0.5px solid var(--hairline);
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.bp-lock .ui-icon {
+  flex: none;
+  margin-top: 1px;
+}
+.bp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+}
+.bp-grid .bp-v {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.bp-add {
+  min-height: 24px;
+  color: var(--accent-text);
+  font: inherit;
+}
+.bp-notes {
+  padding-top: 12px;
+  border-top: 0.5px solid var(--hairline);
+  white-space: pre-line;
+}
+.bp-back__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 0 20px 6px;
+}
+
+/* ---- Stub ---- */
+.bp-stub__in {
+  display: grid;
+  gap: 18px;
+  padding: 16px 20px 20px;
+  container-type: inline-size;
+}
+.bp-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bp-count__main {
+  min-width: 0;
+}
+.bp-count__lead {
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.bp-count__big {
+  margin-top: 6px;
+  white-space: nowrap;
+  font-size: calc(40 * var(--px-cap));
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.bp-count__big small {
+  margin-left: 1px;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.bp-count__big--accent {
+  color: var(--accent-text);
+}
+.bp-count__big--warn {
+  color: var(--warn);
+}
+.bp-count__big--ink {
+  color: var(--ink);
+}
+.bp-count__big--bad {
+  margin-top: 0;
+  font-size: calc(22 * var(--px));
+  line-height: 1.25;
+  letter-spacing: -0.016em;
+  color: var(--bad);
+}
+.bp-count .ui-pill {
+  flex: none;
+  margin-bottom: 4px;
+}
+
+/* Phases: five dots on a 2 px track from 10 % to 90 %. */
+.bp-phases {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+}
+.bp-phases::before,
+.bp-phases::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 10%;
+  height: 2px;
+  border-radius: 1px;
+}
+.bp-phases::before {
+  right: 10%;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.bp-phases::after {
+  width: var(--fill, 0%);
+  background: var(--accent);
+  transition: width 600ms var(--ease-out);
+}
+.bp-ph {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: calc(11 * var(--px));
+  line-height: 1.25;
+  color: var(--ink-2);
+  text-align: center;
+}
+.bp-ph i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 50%;
+  background: var(--card);
+  transition:
+    background-color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out);
+}
+.bp-ph--done i {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.bp-ph--current i {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.bp-ph--now {
+  font-weight: 600;
+  color: var(--ink);
+}
+@container (max-width: 280px) {
+  .bp-ph:not(.bp-ph--now) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .bp-ph.bp-ph--now span {
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-phases::after,
+  .bp-ph i {
+    transition: none;
+  }
+}
+
+/* AX sizes: the fields wrap into two columns. */
+[data-type="ax"] .bp-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-type="ax"] .bp-field:last-child {
+  text-align: left;
+}
+[data-type="ax"] .bp-times {
+  flex-wrap: wrap;
+}

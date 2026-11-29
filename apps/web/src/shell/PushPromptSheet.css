@@ -1,0 +1,75 @@
+/* Push prompt: a fit-content modal. A bell in an accent-tint disc, a heading, three
+ * icon lines, then the pinned buttons. Tokens only. */
+.pp {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 8px 4px 4px;
+  text-align: center;
+}
+.pp-disc {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--accent-tint);
+  color: var(--accent);
+}
+.pp-title {
+  max-width: 20em;
+}
+.pp-text {
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.pp-reasons {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-top: 4px;
+  text-align: start;
+}
+.pp-reasons li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--r-card);
+  background-color: var(--raised);
+}
+.pp-reasons__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.pp-note {
+  color: var(--ink-2);
+}
+.pp-steps {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: start;
+}
+.pp-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--r-card);
+  background-color: var(--raised);
+}
+.pp-steps__n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--fill);
+  color: var(--ink);
+  transform: translateY(0.1em);
+}

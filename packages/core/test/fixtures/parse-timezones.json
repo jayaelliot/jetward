@@ -1,0 +1,170 @@
+[
+  {
+    "fn": "parseFlightNumber",
+    "name": "no space",
+    "input": {
+      "text": "XX261"
+    },
+    "expected": {
+      "carrier": "XX",
+      "number": "261"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "with space",
+    "input": {
+      "text": "KL 1521"
+    },
+    "expected": {
+      "carrier": "KL",
+      "number": "1521"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "lower case, dash, leading zero",
+    "input": {
+      "text": "kl-0123"
+    },
+    "expected": {
+      "carrier": "KL",
+      "number": "123"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "ICAO code",
+    "input": {
+      "text": "KLM1521"
+    },
+    "expected": {
+      "carrier": "KLM",
+      "number": "1521"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "digit in IATA code",
+    "input": {
+      "text": "U2 8091"
+    },
+    "expected": {
+      "carrier": "U2",
+      "number": "8091"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "digit-first IATA code",
+    "input": {
+      "text": "3U8888"
+    },
+    "expected": {
+      "carrier": "3U",
+      "number": "8888"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "suffix letter",
+    "input": {
+      "text": "BA 12A"
+    },
+    "expected": {
+      "carrier": "BA",
+      "number": "12A"
+    }
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "only digits",
+    "input": {
+      "text": "12345"
+    },
+    "expected": null
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "words",
+    "input": {
+      "text": "hello"
+    },
+    "expected": null
+  },
+  {
+    "fn": "parseFlightNumber",
+    "name": "five-digit number",
+    "input": {
+      "text": "KL 15210"
+    },
+    "expected": null
+  },
+  {
+    "fn": "zonedToUtc",
+    "name": "Amsterdam winter time",
+    "input": {
+      "date": "2026-11-05",
+      "time": "14:20",
+      "tz": "Europe/Amsterdam"
+    },
+    "expected": 1793884800
+  },
+  {
+    "fn": "zonedToUtc",
+    "name": "Shanghai",
+    "input": {
+      "date": "2026-11-05",
+      "time": "08:00",
+      "tz": "Asia/Shanghai"
+    },
+    "expected": 1793836800
+  },
+  {
+    "fn": "zonedToUtc",
+    "name": "repeated hour at DST end resolves to the earlier instant",
+    "input": {
+      "date": "2026-10-25",
+      "time": "02:30",
+      "tz": "Europe/Amsterdam"
+    },
+    "expected": 1792888200
+  },
+  {
+    "fn": "zonedToUtc",
+    "name": "skipped hour at DST start moves forward",
+    "input": {
+      "date": "2026-03-29",
+      "time": "02:30",
+      "tz": "Europe/Amsterdam"
+    },
+    "expected": 1774747800
+  },
+  {
+    "fn": "localDateTime",
+    "name": "London",
+    "input": {
+      "at": 1793884800,
+      "tz": "Europe/London"
+    },
+    "expected": "2026-11-05 13:20"
+  },
+  {
+    "fn": "localDateTime",
+    "name": "Shanghai crosses no date",
+    "input": {
+      "at": 1793884800,
+      "tz": "Asia/Shanghai"
+    },
+    "expected": "2026-11-05 21:20"
+  },
+  {
+    "fn": "localDateTime",
+    "name": "Los Angeles is the day before late at night UTC",
+    "input": {
+      "at": 1793836800,
+      "tz": "America/Los_Angeles"
+    },
+    "expected": "2026-11-04 16:00"
+  }
+]

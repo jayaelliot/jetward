@@ -1,0 +1,128 @@
+/* Flight detail content in the sheet: the pass inset 12 px, sections below it. */
+.fd {
+  display: grid;
+  gap: 24px;
+  padding: 4px 12px 0;
+}
+.fd > .fd-banner {
+  margin: 0;
+}
+.fd-banner + .fd-banner {
+  margin-top: -12px;
+}
+
+/* Freshness line: "Last checked 14:02 · Check now", centred, close under the pass. */
+.fd-fresh {
+  margin-top: -12px;
+  padding-inline: 8px;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+/* A friend's flight: the chip and one line above the pass. */
+.fd-friend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -4px;
+}
+.fd-friend__text {
+  color: var(--ink-2);
+}
+/* One line under the freshness line: friends and links. */
+.fd-sharing {
+  margin-top: -20px;
+  padding-inline: 8px;
+  color: var(--ink-2);
+  text-align: center;
+}
+.fd-sharing--solo {
+  margin-top: -12px;
+}
+.fd-check {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+  padding-inline: 2px;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+.fd-check:active {
+  opacity: 0.6;
+}
+
+.fd-credit {
+  padding-bottom: 8px;
+  text-align: center;
+}
+.fd-credit__link {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink-2) 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+/* Not found */
+.fd--empty {
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 24px 8px;
+  text-align: center;
+}
+.fd-empty-body {
+  max-width: 32ch;
+  margin-bottom: 12px;
+  color: var(--ink-2);
+}
+
+/* Loading skeleton: head bars, two code blocks, a times bar. */
+.fd-skel {
+  display: grid;
+  gap: 18px;
+  padding: 16px 20px 22px;
+  border-radius: var(--r-object);
+  background: var(--card);
+  animation: fd-pulse 1.4s ease-in-out infinite alternate;
+}
+.fd-skel__head,
+.fd-skel__codes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fd-skel__bar,
+.fd-skel__code {
+  display: block;
+  border-radius: 6px;
+  background: var(--fill);
+}
+.fd-skel__bar {
+  height: 14px;
+}
+.fd-skel__bar--a {
+  width: 30%;
+}
+.fd-skel__bar--b {
+  width: 22%;
+}
+.fd-skel__bar--times {
+  width: 100%;
+  height: 28px;
+}
+.fd-skel__code {
+  width: 96px;
+  height: calc(52 * var(--px-cap));
+}
+@keyframes fd-pulse {
+  from {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd-skel {
+    animation: none;
+  }
+}

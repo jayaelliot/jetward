@@ -1,0 +1,28 @@
+{
+  "name": "jetward",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "ref:visa": "node scripts/ref/fetch-visa-data.mjs",
+    "ref:shapes": "node scripts/ref/build-country-shapes.mjs",
+    "build": "pnpm --filter @jetward/web build",
+    "dev:web": "pnpm --filter @jetward/web dev",
+    "dev:worker": "pnpm --filter @jetward/worker dev",
+    "demo:seed": "pnpm --filter @jetward/worker demo:seed",
+    "vapid:keys": "node packages/push/scripts/vapid-keys.ts",
+    "ref:airport-detail": "node scripts/ref/build-runways.mjs",
+    "ref:gates": "node scripts/ref/build-gates.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "typescript": "~6.0.3"
+  }
+}

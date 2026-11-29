@@ -1,0 +1,53 @@
+/* Banner: an inset card; the tone colours only the icon and title. No tinted
+ * fills, no side stripes. */
+.ui-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 2px;
+  margin: 0 12px 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  background-color: var(--card);
+  font-size: calc(15 * var(--px));
+  line-height: 1.35;
+}
+.ui-banner__icon {
+  display: flex;
+  align-items: center;
+  height: 1.35em;
+}
+.ui-banner__title {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ui-banner--warn :is(.ui-banner__icon, .ui-banner__title) {
+  color: var(--warn);
+}
+.ui-banner--bad :is(.ui-banner__icon, .ui-banner__title) {
+  color: var(--bad);
+}
+.ui-banner--neutral .ui-banner__icon {
+  color: var(--ink-2);
+}
+.ui-banner__body {
+  grid-column: 2;
+  color: var(--ink-2);
+}
+.ui-banner__action {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -6px 0 -12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .ui-banner__action:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

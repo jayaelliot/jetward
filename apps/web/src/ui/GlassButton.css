@@ -1,0 +1,70 @@
+/* Round glass button: map buttons 44 px with 20 px icons, the add button
+ * 62 px with a 26 px accent plus. */
+.ui-glassbtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.ui-glassbtn--lg {
+  width: 62px;
+  height: 62px;
+}
+.ui-glassbtn--accent {
+  color: var(--accent);
+}
+.ui-glassbtn:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .ui-glassbtn:hover {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--ink) 4%, transparent),
+      color-mix(in srgb, var(--ink) 4%, transparent)
+    );
+  }
+}
+
+/* WebGL glass over the map (liquid-glass.ts). Until the canvas has drawn its first frame the CSS
+ * glass from glass.css shows; then `is-gl` hands the look to the shader, which draws its own rim.
+ * The shadow stays: a canvas cannot cast one outside itself. */
+.ui-glassbtn__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ui-glassbtn__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.ui-glassbtn.is-gl {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--shadow-2);
+}
+
+/* WebGL edge light on a button over the sheet (rim-glass.ts): once the canvas has drawn, it replaces
+ * the CSS specular rim and the two inset highlights. The shadow and the 0.5 px edge ring stay, so
+ * the CSS version remains the fallback and nothing doubles. Three classes, to beat the @supports
+ * block in TabBar.css. */
+.ui-glassbtn.ui-glass.is-rim {
+  box-shadow:
+    var(--shadow-2),
+    inset 0 0 0 0.5px var(--glass-edge);
+}
+.ui-glassbtn.ui-glass.is-rim::before {
+  display: none;
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "fn": "countdown",
+    "name": "ten minutes ahead",
+    "input": {
+      "target": 1000,
+      "now": 400
+    },
+    "expected": {
+      "kind": "in",
+      "seconds": 600
+    }
+  },
+  {
+    "fn": "countdown",
+    "name": "under 3 min past reads shortly",
+    "input": {
+      "target": 1000,
+      "now": 1100
+    },
+    "expected": {
+      "kind": "shortly",
+      "seconds": 100
+    }
+  },
+  {
+    "fn": "countdown",
+    "name": "exactly 3 min past still shortly",
+    "input": {
+      "target": 1000,
+      "now": 1180
+    },
+    "expected": {
+      "kind": "shortly",
+      "seconds": 180
+    }
+  },
+  {
+    "fn": "countdown",
+    "name": "more than 3 min past is overdue",
+    "input": {
+      "target": 1000,
+      "now": 1300
+    },
+    "expected": {
+      "kind": "overdue",
+      "seconds": 300
+    }
+  },
+  {
+    "fn": "countdown",
+    "name": "happened reads ago",
+    "input": {
+      "target": 1000,
+      "now": 1300,
+      "happened": true
+    },
+    "expected": {
+      "kind": "ago",
+      "seconds": 300
+    }
+  },
+  {
+    "fn": "formatDuration",
+    "name": "under a minute",
+    "input": {
+      "seconds": 59
+    },
+    "expected": "<1 min"
+  },
+  {
+    "fn": "formatDuration",
+    "name": "minutes",
+    "input": {
+      "seconds": 2700
+    },
+    "expected": "45 min"
+  },
+  {
+    "fn": "formatDuration",
+    "name": "hours and minutes",
+    "input": {
+      "seconds": 11100
+    },
+    "expected": "3 h 05 min"
+  },
+  {
+    "fn": "formatDuration",
+    "name": "47 h stays in hours",
+    "input": {
+      "seconds": 169260
+    },
+    "expected": "47 h 01 min"
+  },
+  {
+    "fn": "formatDuration",
+    "name": "days",
+    "input": {
+      "seconds": 200000
+    },
+    "expected": "2 days"
+  },
+  {
+    "fn": "flightProgress",
+    "name": "halfway by timetable",
+    "input": {
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "scheduled": 1000
+        },
+        "rwyArr": {
+          "scheduled": 3000
+        }
+      },
+      "now": 2000
+    },
+    "expected": 0.5
+  },
+  {
+    "fn": "flightProgress",
+    "name": "capped at 1 past landing",
+    "input": {
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "actual": 1000
+        },
+        "rwyArr": {
+          "estimated": 3000
+        }
+      },
+      "now": 9000
+    },
+    "expected": 1
+  },
+  {
+    "fn": "flightProgress",
+    "name": "0 before takeoff",
+    "input": {
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "scheduled": 1000
+        },
+        "rwyArr": {
+          "scheduled": 3000
+        }
+      },
+      "now": 500
+    },
+    "expected": 0
+  },
+  {
+    "fn": "flightProgress",
+    "name": "no times",
+    "input": {
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {},
+        "rwyArr": {}
+      },
+      "now": 500
+    },
+    "expected": null
+  }
+]

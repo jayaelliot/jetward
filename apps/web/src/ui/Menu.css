@@ -1,0 +1,98 @@
+/* Popover menu: --raised, radius 16, --shadow-2, 44 px rows. */
+.ui-menu {
+  position: fixed;
+  z-index: var(--z-modal);
+  display: grid;
+  min-width: 248px;
+  max-width: calc(100vw - 16px);
+  padding: 4px 0;
+  border-radius: var(--r-card);
+  background: var(--raised);
+  box-shadow:
+    var(--shadow-2),
+    inset 0 0 0 0.5px var(--glass-edge);
+  outline: none;
+  transform-origin: top right;
+  animation: ui-menu-in var(--dur-fast) var(--ease-out);
+}
+@keyframes ui-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.ui-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.ui-menu__item + .ui-menu__item {
+  box-shadow: inset 0 0.5px 0 var(--hairline);
+}
+/* A group break: a 6 px band in --fill above the item. */
+.ui-menu .ui-menu__item--sep {
+  min-height: 50px;
+  border-top: 6px solid var(--fill);
+  box-shadow: none;
+}
+.ui-menu__check {
+  display: inline-grid;
+  flex: none;
+  margin-left: auto;
+  color: var(--accent-text);
+}
+.ui-menu__chev {
+  display: inline-grid;
+  flex: none;
+  color: var(--ink-3);
+}
+.ui-menu__item:active:not(:disabled) {
+  background: var(--fill);
+}
+@media (hover: hover) {
+  .ui-menu__item:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+.ui-menu__item:focus-visible {
+  outline-offset: -2px;
+}
+.ui-menu__item:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+.ui-menu__item--bad {
+  color: var(--bad);
+}
+.ui-menu__text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ui-menu__note {
+  font-size: calc(13 * var(--px));
+  color: var(--ink-2);
+}
+.ui-menu__icon {
+  display: inline-grid;
+  flex: none;
+  font-size: calc(17 * var(--px));
+}
+@keyframes ui-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-menu {
+    animation-name: ui-menu-fade;
+  }
+}

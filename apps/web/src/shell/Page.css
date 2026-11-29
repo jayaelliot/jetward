@@ -1,0 +1,175 @@
+/* Tab pages without a map: a fixed scroller on --canvas under the glass tab
+ * bar. The large title collapses into a centred 17 pt title on a canvas bar with a hairline. */
+.pg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--canvas);
+}
+/* Tab-bar fade, as on the home sheet: content scrolling under the bar blurs into the canvas. */
+.pg::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: calc(max(12px, env(safe-area-inset-bottom, 0px) - 12px) + 62px + 28px);
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--canvas) 0%,
+    color-mix(in srgb, var(--canvas) 80%, transparent) 55%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to top, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 60%, transparent 100%);
+}
+@media (min-width: 720px) {
+  .pg::after {
+    height: calc(24px + env(safe-area-inset-bottom, 0px) + 62px + 28px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pg::after {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.pg-col {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.pg--wide .pg-col {
+  max-width: 1040px;
+}
+
+.pg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--canvas);
+  box-shadow: 0 0.5px 0 transparent;
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+.pg-bar--collapsed {
+  box-shadow: 0 0.5px 0 var(--hairline);
+}
+/* titleHidden without Back (Passport): only the status-bar strip takes layout space; the
+ * 16 px fade under it overlays the content. It mirrors the tab-bar fade above: canvas behind the
+ * status bar, then a gradient to transparent with the same 6 px blur and mask. Inset 0 (the Mac)
+ * makes the strip 0 px and leaves only the fade at the top edge. */
+.pg-bar--strip {
+  height: env(safe-area-inset-top, 0px);
+  padding-top: 0;
+  transition: none;
+}
+.pg-bar--strip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--canvas) 0%,
+    color-mix(in srgb, var(--canvas) 80%, transparent) 45%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pg-bar--strip::after {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* Before it collapses the bar is only a strip for the Back circle: no fill needed, but it must
+ * not show the content scrolling under it, so it keeps the canvas. */
+.pg-bar__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  min-height: 52px;
+  padding-block: 4px;
+}
+.pg-bar__lead {
+  display: grid;
+  place-items: center start;
+}
+.pg-bar__title {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.pg-bar--collapsed .pg-bar__title {
+  opacity: 1;
+}
+
+.pg-back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+}
+.pg-back__disc {
+  width: 44px;
+  height: 44px;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out);
+}
+.pg-back:active .pg-back__disc {
+  transform: scale(0.94);
+  background: var(--fill-2);
+}
+@media (hover: hover) {
+  .pg-back:hover .pg-back__disc {
+    background: var(--fill-2);
+  }
+}
+
+/* The body clears the floating tab bar: 62 tall, 12 above the safe area, then 24 px of air. */
+.pg-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 24px;
+  padding-top: 4px;
+  padding-bottom: calc(62px + 12px + env(safe-area-inset-bottom, 0px) + 24px);
+}
+.pg-title {
+  padding-inline: 2px;
+  margin-bottom: -8px;
+}
+@media (min-width: 720px) {
+  .pg-body {
+    padding-bottom: calc(62px + 24px + env(safe-area-inset-bottom, 0px) + 32px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-bar,
+  .pg-bar__title {
+    transition: none;
+  }
+}

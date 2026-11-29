@@ -1,0 +1,18 @@
+# Copy to .dev.vars (gitignored) for local development. Placeholders only; never commit real values.
+# Staging/production use `wrangler secret put <NAME> --env <staging|production>` (ADR 0013).
+VAPID_PRIVATE_KEY=
+RAPIDAPI_KEY=
+# OpenSky API client (optional, off by default): the after-landing flown path. Leave both empty to skip it.
+# OpenSky offers its API for research and non-commercial use only; read their terms before you turn it on.
+OPENSKY_CLIENT_ID=
+OPENSKY_CLIENT_SECRET=
+# Free adsb.lol API key (https://www.adsb.lol/request). The self-hosting guide treats it as required.
+# The Worker still runs without one, but then adsb.lol allows only 500 requests/day per IP (1,000 with a
+# key) and the Worker logs a warning.
+ADSBLOL_API_KEY=
+# Share links: any long random string, e.g. `openssl rand -base64 32`. Changing it ends every link.
+SHARE_LINK_SECRET=
+# Satellite map style (EOX Sentinel-2 cloudless imagery, CC BY-NC-SA 4.0: non-commercial use only). Off by default.
+# This is a plain variable, not a secret: to try it locally uncomment the next line; for a deployment set
+# SATELLITE_IMAGERY to "on" under "vars" in your wrangler config.
+# SATELLITE_IMAGERY=on

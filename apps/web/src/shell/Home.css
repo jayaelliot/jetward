@@ -1,0 +1,86 @@
+/* Home sheet content. */
+.sh-bell {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -4px -4px 0;
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-bell__disc {
+  width: 36px;
+  height: 36px;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out);
+}
+.sh-bell:active .sh-bell__disc {
+  transform: scale(0.94);
+  background: var(--fill-2);
+}
+@media (hover: hover) {
+  .sh-bell:hover .sh-bell__disc {
+    background: var(--fill-2);
+  }
+}
+
+.sh-status {
+  padding: 0 18px 10px;
+}
+.sh-status__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  text-align: left;
+}
+.sh-status__btn:disabled {
+  cursor: default;
+}
+.sh-status__icon {
+  display: inline-grid;
+  flex: none;
+}
+.sh-status__btn--warn .sh-status__icon {
+  color: var(--warn);
+}
+@media (hover: hover) {
+  .sh-status__btn:not(:disabled):hover {
+    color: var(--ink);
+  }
+}
+
+/* Back circle ahead of a sheet title (the alert log): 44 px --fill disc. */
+.sh-back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -4px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+}
+.sh-back__disc {
+  width: 44px;
+  height: 44px;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) var(--ease-out);
+}
+.sh-back:active .sh-back__disc {
+  transform: scale(0.94);
+  background: var(--fill-2);
+}
+@media (hover: hover) {
+  .sh-back:hover .sh-back__disc {
+    background: var(--fill-2);
+  }
+}

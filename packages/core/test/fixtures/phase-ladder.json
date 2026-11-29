@@ -1,0 +1,616 @@
+[
+  {
+    "fn": "flightPhase",
+    "name": "two calendar days out at the origin",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793712000,
+      "originTz": "Europe/Amsterdam"
+    },
+    "expected": {
+      "phase": "future",
+      "target": 1793885700,
+      "daysAway": 2
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "within 24 h",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793874000
+    },
+    "expected": {
+      "phase": "soon",
+      "target": 1793885700
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "past the departure time, no actuals",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793885760
+    },
+    "expected": {
+      "phase": "departure_due",
+      "target": 1793885700
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "no actuals 31 min after the best takeoff: assumed airborne, near landing",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700
+        },
+        "rwyArr": {
+          "scheduled": 1793888100
+        },
+        "gateArr": {
+          "scheduled": 1793888700
+        }
+      },
+      "now": 1793887560
+    },
+    "expected": {
+      "phase": "landing",
+      "target": 1793888100,
+      "inferred": true
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "left the gate, takeoff still ahead",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793886000
+    },
+    "expected": {
+      "phase": "left_gate",
+      "since": 1793885880
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "left the gate, past the best takeoff",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793886660
+    },
+    "expected": {
+      "phase": "takeoff_due",
+      "target": 1793886600
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "took off 1 min ago",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793886780
+    },
+    "expected": {
+      "phase": "took_off_just_now",
+      "since": 1793886720
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "took off 6 min ago",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793887080
+    },
+    "expected": {
+      "phase": "took_off_minutes_ago",
+      "since": 1793886720
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "in the air",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793887500
+    },
+    "expected": {
+      "phase": "in_air",
+      "since": 1793886720,
+      "target": 1793889000
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "15 min before the best landing",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793888100
+    },
+    "expected": {
+      "phase": "landing",
+      "target": 1793889000
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "past the best landing without a landing report",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793889060
+    },
+    "expected": {
+      "phase": "landing_due",
+      "target": 1793889000
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "landed, taxiing in",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000,
+          "actual": 1793888940
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793889120
+    },
+    "expected": {
+      "phase": "landed",
+      "since": 1793888940
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "landed, past the best gate arrival",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000,
+          "actual": 1793888940
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793889600
+    },
+    "expected": {
+      "phase": "gate_arrival_due",
+      "target": 1793889480
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "at the gate",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000,
+          "actual": 1793888940
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480,
+          "actual": 1793889540
+        }
+      },
+      "now": 1793890200
+    },
+    "expected": {
+      "phase": "arrived",
+      "since": 1793889540,
+      "longAgo": false
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "arrived over an hour ago",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000,
+          "actual": 1793888940
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480,
+          "actual": 1793889540
+        }
+      },
+      "now": 1793894400
+    },
+    "expected": {
+      "phase": "arrived",
+      "since": 1793889540,
+      "longAgo": true
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "cancelled wins over times",
+    "input": {
+      "status": "cancelled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793881200
+    },
+    "expected": {
+      "phase": "cancelled"
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "diverted wins over times",
+    "input": {
+      "status": "diverted",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793892000
+    },
+    "expected": {
+      "phase": "diverted"
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "no times at all",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {},
+        "rwyArr": {}
+      },
+      "now": 1793884800
+    },
+    "expected": {
+      "phase": "unknown"
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "provider says arrived but sent no actuals",
+    "input": {
+      "status": "arrived",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793894400
+    },
+    "expected": {
+      "phase": "arrived",
+      "since": 1793889000,
+      "longAgo": true
+    }
+  }
+]

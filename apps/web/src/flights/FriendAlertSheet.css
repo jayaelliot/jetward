@@ -1,0 +1,35 @@
+/* "Alerts for this flight" sheet: the Settings › Friends radio rows, in a fit sheet. */
+.fa-sheet {
+  display: grid;
+  gap: 12px;
+}
+.fa-radios {
+  display: contents;
+}
+.fa-radio {
+  position: relative;
+  cursor: pointer;
+}
+.fa-radio + .fa-radio::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 16px;
+  border-top: 0.5px solid var(--hairline);
+  pointer-events: none;
+}
+.fa-radio[aria-disabled="true"] {
+  color: var(--ink-3);
+  cursor: default;
+}
+.fa-radio__text {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.fa-radio__check {
+  flex: none;
+  color: var(--accent);
+}

@@ -1,0 +1,75 @@
+{
+  "_note": "SYNTHETIC fixture hand-built from the public AeroDataBox OpenAPI schema (https://doc.aerodatabox.com/docs/openapi-rapidapi-v1.json, v1.15.4.0). Not a real API capture; flight data is invented.",
+  "http": {
+    "status": 200
+  },
+  "body": [
+    {
+      "isCargo": false,
+      "departure": {
+        "airport": {
+          "icao": "EHAM",
+          "iata": "AMS",
+          "shortName": "Amsterdam",
+          "fullName": "Amsterdam, Amsterdam Airport Schiphol",
+          "municipalityName": "Amsterdam",
+          "location": {
+            "lat": 52.3086,
+            "lon": 4.76389
+          },
+          "countryCode": "NL",
+          "timeZone": "Europe/Amsterdam"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 09:00Z",
+          "local": "2026-12-01 10:00+01:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 09:41Z",
+          "local": "2026-12-01 10:41+01:00"
+        },
+        "runwayTime": {
+          "utc": "2026-12-01 09:41Z",
+          "local": "2026-12-01 10:41+01:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "KJFK",
+          "iata": "JFK",
+          "shortName": "New York JFK",
+          "fullName": "New York, John F. Kennedy International",
+          "municipalityName": "New York",
+          "location": {
+            "lat": 40.6398,
+            "lon": -73.7789
+          },
+          "countryCode": "US",
+          "timeZone": "America/New_York"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 17:50Z",
+          "local": "2026-12-01 12:50-05:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 17:58Z",
+          "local": "2026-12-01 12:58-05:00"
+        },
+        "runwayTime": {
+          "utc": "2026-12-01 17:58Z",
+          "local": "2026-12-01 12:58-05:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "KL 641",
+      "status": "Arrived",
+      "codeshareStatus": "IsOperator",
+      "airline": {
+        "name": "KLM",
+        "iata": "KL",
+        "icao": "KLM"
+      }
+    }
+  ]
+}
