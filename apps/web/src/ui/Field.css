@@ -1,0 +1,241 @@
+/* Grouped rows and fields. Rows sit on --card on pages and --raised in modals:
+ * ModalSheet sets --group-bg. */
+.ui-group {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background-color: var(--group-bg, var(--card));
+}
+.ui-group__head {
+  padding: 0 16px 6px;
+  color: var(--ink-2);
+}
+.ui-group__headrow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ui-group__headrow .ui-group__head {
+  padding-bottom: 6px;
+}
+.ui-group__headrow .ui-btn.ui-btn--small {
+  min-height: 28px;
+  margin-bottom: 2px;
+  padding-block: 2px;
+}
+.ui-group__foot {
+  padding: 6px 16px 0;
+  color: var(--ink-2);
+}
+
+.ui-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Hairlines start at the text edge (after the icon on icon rows). */
+.ui-group > :is(.ui-row, .ui-switch) {
+  position: relative;
+}
+.ui-group > :is(.ui-row, .ui-switch) + :is(.ui-row, .ui-switch)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 16px;
+  border-top: 0.5px solid var(--hairline);
+  pointer-events: none;
+}
+.ui-group > .ui-row--icon + .ui-row--icon::before {
+  left: 52px;
+}
+.ui-group > .ui-switch--icon + .ui-switch--icon::before,
+.ui-group > .ui-row--icon + .ui-switch--icon::before,
+.ui-group > .ui-switch--icon + .ui-row--icon::before {
+  left: 52px;
+}
+.ui-row__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  color: var(--accent);
+}
+.ui-row__label {
+  flex: 1;
+  min-width: 0;
+}
+.ui-row__value {
+  flex: none;
+  max-width: 60%;
+  color: var(--ink-2);
+  text-align: end;
+}
+.ui-row__chev {
+  flex: none;
+  margin-inline-end: -4px;
+  color: var(--ink-3);
+}
+.ui-row--destructive,
+.ui-row--destructive .ui-row__icon {
+  color: var(--bad);
+}
+a.ui-row,
+button.ui-row {
+  cursor: pointer;
+}
+a.ui-row:active,
+button.ui-row:active {
+  background-color: var(--fill-2);
+}
+@media (hover: hover) {
+  a.ui-row:hover,
+  button.ui-row:hover {
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+button.ui-row[aria-disabled="true"],
+button.ui-row[aria-disabled="true"] :is(.ui-row__icon, .ui-row__label) {
+  color: var(--ink-3);
+  cursor: default;
+}
+button.ui-row[aria-disabled="true"]:is(:active, :hover) {
+  background-color: transparent;
+}
+a.ui-row:focus-visible,
+button.ui-row:focus-visible {
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+:root[data-type="ax"] .ui-row {
+  flex-wrap: wrap;
+}
+:root[data-type="ax"] .ui-row__value {
+  max-width: none;
+  text-align: start;
+}
+
+/* Text field */
+.ui-field {
+  display: grid;
+  gap: 6px;
+}
+.ui-field__label {
+  padding-inline: 16px;
+  color: var(--ink-2);
+}
+.ui-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--r-field);
+  background-color: var(--group-bg, var(--card));
+  /* Never under 16 px: iOS zooms the page into a smaller focused field. */
+  font-size: max(16px, calc(17 * var(--px)));
+  line-height: 1.3;
+  color: var(--ink);
+  caret-color: var(--accent);
+  appearance: none;
+}
+.ui-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ui-input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--bad);
+}
+.ui-input--flight {
+  min-height: 56px;
+  font-size: calc(20 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+.ui-input--flight::placeholder {
+  font-weight: 500;
+}
+.ui-field__hint,
+.ui-field__error {
+  padding-inline: 16px;
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.ui-field__error {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  color: var(--bad);
+}
+.ui-field__error .ui-icon {
+  flex: none;
+  transform: translateY(0.12em);
+}
+
+/* Date row with Today / Tomorrow chips */
+.ui-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 16px;
+  min-height: 44px;
+  border-radius: var(--r-field);
+  background-color: var(--group-bg, var(--card));
+}
+.ui-date__input {
+  flex: 1 1 9em;
+  min-width: 0;
+  min-height: 32px;
+  border: 0;
+  background: none;
+  /* Never under 16 px: iOS zooms the page into a smaller focused field. */
+  font-size: max(16px, calc(17 * var(--px)));
+  color: var(--ink);
+  appearance: none;
+}
+.ui-date__input::-webkit-date-and-time-value {
+  text-align: start;
+}
+.ui-date__chips {
+  display: flex;
+  gap: 6px;
+}
+.ui-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background-color: var(--fill);
+  font-size: calc(13 * var(--px));
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.ui-chip::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.ui-chip:active {
+  transform: scale(0.97);
+}
+.ui-chip[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--canvas);
+}

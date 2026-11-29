@@ -1,0 +1,42 @@
+/* Data sources: grouped rows with the name, what it provides and the credit. */
+.ds-intro {
+  max-width: 65ch;
+  padding-inline: 2px;
+  color: var(--ink-2);
+}
+.ds-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-block: 12px;
+}
+.ds-row__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--accent-text);
+}
+.ds-row__name .ui-icon {
+  flex: none;
+  color: var(--ink-3);
+}
+.ds-row__used {
+  color: var(--ink-2);
+}
+.ds-row__note {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.ds-row__lic {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .ds-row a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

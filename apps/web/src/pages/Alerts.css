@@ -1,0 +1,122 @@
+/* Alert log: rows flat on the sheet, hairlines from the text edge. */
+.al-day {
+  margin-top: 8px;
+}
+.al-day__title {
+  padding: 16px 18px 6px;
+}
+.al-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px 4px;
+  color: var(--ink-2);
+}
+.al-list {
+  display: grid;
+}
+.al-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 12px 16px 12px 18px;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  transition: background-color var(--dur-press) var(--ease-out);
+}
+a.al-row:active {
+  background-color: var(--fill);
+}
+@media (hover: hover) {
+  a.al-row:hover {
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+a.al-row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+/* The hairline starts at the text edge: 18 + 28 + 12. */
+.al-list li + li .al-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 58px;
+  border-top: 0.5px solid var(--hairline);
+  pointer-events: none;
+}
+.al-row__disc {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink);
+}
+.al-row__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.al-row__summary {
+  overflow-wrap: anywhere;
+}
+.al-row__meta {
+  color: var(--ink-2);
+}
+.al-row__warn {
+  color: var(--warn);
+}
+.al-row__quiet {
+  color: var(--ink-2);
+}
+
+.al-more {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 18px 8px;
+  text-align: center;
+}
+.al-more__err {
+  width: 100%;
+  margin: 0;
+  text-align: start;
+}
+
+/* Empty state */
+.al-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 24px 8px;
+  text-align: center;
+}
+.al-empty__disc {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-2);
+}
+.al-empty__body {
+  max-width: 32ch;
+  color: var(--ink-2);
+}
+@media (max-height: 640px) {
+  .al-empty {
+    padding-top: 12px;
+  }
+  .al-empty__disc {
+    display: none;
+  }
+}

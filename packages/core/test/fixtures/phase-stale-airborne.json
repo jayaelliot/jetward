@@ -1,0 +1,118 @@
+[
+  {
+    "fn": "flightPhase",
+    "name": "actual takeoff, landing estimate 2 h past, no landing actual: assumed arrived",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793896200
+    },
+    "expected": {
+      "phase": "arrived",
+      "since": 1793889480,
+      "longAgo": true,
+      "inferred": true
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "actual takeoff, landing estimate 30 min past, no landing actual: still landing due",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "firstSeen": 1793884800,
+          "scheduled": 1793884800,
+          "estimated": 1793885700,
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "scheduled": 1793885700,
+          "estimated": 1793886600,
+          "actual": 1793886720
+        },
+        "rwyArr": {
+          "scheduled": 1793888100,
+          "estimated": 1793889000
+        },
+        "gateArr": {
+          "firstSeen": 1793888700,
+          "scheduled": 1793888700,
+          "estimated": 1793889480
+        }
+      },
+      "now": 1793890800
+    },
+    "expected": {
+      "phase": "landing_due",
+      "target": 1793889000
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "actual takeoff, no landing time, 23 h later: still airborne",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "actual": 1793886720
+        },
+        "rwyArr": {},
+        "gateArr": {}
+      },
+      "now": 1793969520
+    },
+    "expected": {
+      "phase": "in_air",
+      "since": 1793886720
+    }
+  },
+  {
+    "fn": "flightPhase",
+    "name": "actual takeoff, no landing time, 25 h later: assumed arrived",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {
+          "actual": 1793885880
+        },
+        "rwyDep": {
+          "actual": 1793886720
+        },
+        "rwyArr": {},
+        "gateArr": {}
+      },
+      "now": 1793976720
+    },
+    "expected": {
+      "phase": "arrived",
+      "since": 1793973120,
+      "longAgo": true,
+      "inferred": true
+    }
+  }
+]

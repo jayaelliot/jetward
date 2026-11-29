@@ -1,0 +1,189 @@
+[
+  {
+    "fn": "planePosition",
+    "name": "no plane before takeoff",
+    "input": {
+      "status": "scheduled",
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "scheduled": 1000
+        },
+        "rwyArr": {
+          "scheduled": 2000
+        }
+      },
+      "origin": {
+        "lat": 0,
+        "lon": 0
+      },
+      "dest": {
+        "lat": 0,
+        "lon": 10
+      },
+      "now": 900
+    },
+    "expected": null
+  },
+  {
+    "fn": "planePosition",
+    "name": "timetable midpoint on the equator",
+    "input": {
+      "status": "departed",
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "actual": 1000
+        },
+        "rwyArr": {
+          "estimated": 2000
+        }
+      },
+      "origin": {
+        "lat": 0,
+        "lon": 0
+      },
+      "dest": {
+        "lat": 0,
+        "lon": 10
+      },
+      "now": 1500
+    },
+    "expected": {
+      "lat": 0,
+      "lon": 5,
+      "headingDeg": 90,
+      "source": "schedule"
+    }
+  },
+  {
+    "fn": "planePosition",
+    "name": "fresh fix drawn as-is",
+    "input": {
+      "status": "departed",
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "actual": 1000
+        },
+        "rwyArr": {
+          "estimated": 5000
+        }
+      },
+      "origin": {
+        "lat": 0,
+        "lon": 0
+      },
+      "dest": {
+        "lat": 0,
+        "lon": 10
+      },
+      "fix": {
+        "lat": 0.1,
+        "lon": 2,
+        "at": 1995,
+        "gsKt": 400,
+        "trackDeg": 88
+      },
+      "now": 2000
+    },
+    "expected": {
+      "lat": 0.1,
+      "lon": 2,
+      "headingDeg": 88,
+      "source": "fix"
+    }
+  },
+  {
+    "fn": "planePosition",
+    "name": "landed: at the destination",
+    "input": {
+      "status": "landed",
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "actual": 1000
+        },
+        "rwyArr": {
+          "actual": 2000
+        }
+      },
+      "origin": {
+        "lat": 0,
+        "lon": 0
+      },
+      "dest": {
+        "lat": 0,
+        "lon": 10
+      },
+      "now": 2100
+    },
+    "expected": {
+      "lat": 0,
+      "lon": 10,
+      "headingDeg": 90,
+      "source": "arrived"
+    }
+  },
+  {
+    "fn": "planePosition",
+    "name": "cancelled: no plane",
+    "input": {
+      "status": "cancelled",
+      "times": {
+        "gateDep": {},
+        "gateArr": {},
+        "rwyDep": {
+          "scheduled": 1000
+        },
+        "rwyArr": {
+          "scheduled": 2000
+        }
+      },
+      "origin": {
+        "lat": 0,
+        "lon": 0
+      },
+      "dest": {
+        "lat": 0,
+        "lon": 10
+      },
+      "now": 1500
+    },
+    "expected": null
+  },
+  {
+    "fn": "distanceKm",
+    "name": "AMS to LHR is about 370 km",
+    "input": {
+      "a": {
+        "lat": 52.3086,
+        "lon": 4.7639
+      },
+      "b": {
+        "lat": 51.47,
+        "lon": -0.4543
+      }
+    },
+    "expected": 370
+  },
+  {
+    "fn": "distanceKm",
+    "name": "a quarter of the equator",
+    "input": {
+      "a": {
+        "lat": 0,
+        "lon": 0
+      },
+      "b": {
+        "lat": 0,
+        "lon": 90
+      }
+    },
+    "expected": 10008
+  }
+]

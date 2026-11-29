@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+# Supply chain (ADR 0009): refuse packages published < 24 h ago. Never add minimumReleaseAgeExclude.
+minimumReleaseAge: 1440
+allowBuilds:
+  esbuild: true
+  workerd: true

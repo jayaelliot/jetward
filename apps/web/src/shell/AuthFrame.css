@@ -1,0 +1,175 @@
+/* Welcome, invite and the first-open check: the outline map behind, one dotted arc,
+ * a fixed inset sheet at the low-detent position. Tokens only; map, glass and sheet share the
+ * home frame's recipes. */
+.au-frame {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Light mode: a soft shade under the status bar so its white text reads over the map. */
+.au-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: calc(env(safe-area-inset-top, 0px) + 24px);
+  background: var(--statusbar-scrim);
+  pointer-events: none;
+}
+
+/* The map area above the sheet: the arc sits in whatever room is left. */
+.au-sky {
+  position: relative;
+  z-index: var(--z-mapbtn);
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 56px) var(--gutter) 20px;
+  pointer-events: none;
+}
+.au-arc {
+  display: block;
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow: visible;
+}
+.au-arc__line {
+  fill: none;
+  stroke: var(--map-route);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 9;
+}
+.au-arc__apt {
+  fill: var(--map-apt-fill);
+  stroke: var(--map-apt-ring);
+  stroke-width: 2;
+}
+
+.au-sheet {
+  position: relative;
+  z-index: var(--z-sheet);
+  flex: none;
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  max-height: calc(var(--app-h, 100dvh) - env(safe-area-inset-top, 0px) - 16px);
+  margin: 0 8px 8px;
+  padding: 28px var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--r-sheet);
+  background: var(--canvas);
+  box-shadow:
+    var(--shadow-sheet),
+    inset 0 0 0 0.5px var(--glass-edge);
+}
+@media (min-width: 720px) {
+  .au-sheet {
+    width: 420px;
+    margin: 0 auto 40px;
+    padding-bottom: 28px;
+  }
+}
+
+/* Content shared by welcome and invite. */
+.au-body {
+  display: grid;
+  justify-items: stretch;
+  gap: 12px;
+  text-align: center;
+}
+.au-mark {
+  justify-self: center;
+  color: var(--ink);
+}
+.au-sub {
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.au-actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.au-note {
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.au-banner.ui-banner {
+  margin: 0;
+  text-align: start;
+}
+.au-form {
+  display: grid;
+  gap: 12px;
+}
+.au-form .ui-field {
+  text-align: start;
+}
+
+/* Install steps (invite success): numbered, because the order matters. */
+.au-steps {
+  display: grid;
+  gap: 8px;
+  text-align: start;
+}
+.au-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--r-card);
+  background-color: var(--card);
+}
+.au-steps__n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--fill);
+  color: var(--ink);
+  transform: translateY(0.1em);
+}
+.au-steps__icon {
+  vertical-align: -0.12em;
+  color: var(--accent-text);
+}
+
+/* Skeleton while the invite is checked. */
+.au-skel {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.au-skel__bar {
+  height: 1em;
+  border-radius: var(--r-pill);
+  background: var(--fill);
+}
+
+/* First paint, no map: a calm screen on the canvas. */
+.au-wait {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--ink-2);
+  background: var(--canvas);
+}
+.au-wait__body {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.au-wait .au-mark {
+  color: var(--ink);
+}

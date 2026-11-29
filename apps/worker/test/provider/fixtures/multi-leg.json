@@ -1,0 +1,151 @@
+{
+  "_note": "SYNTHETIC fixture hand-built from the public AeroDataBox OpenAPI schema (https://doc.aerodatabox.com/docs/openapi-rapidapi-v1.json, v1.15.4.0). Not a real API capture; flight data is invented.",
+  "http": {
+    "status": 200
+  },
+  "body": [
+    {
+      "isCargo": false,
+      "greatCircleDistance": {
+        "meter": 380000,
+        "km": 380,
+        "mile": 236,
+        "nm": 205,
+        "feet": 1246000
+      },
+      "departure": {
+        "airport": {
+          "icao": "KDAL",
+          "iata": "DAL",
+          "shortName": "Dallas Love",
+          "fullName": "Dallas, Love Field",
+          "municipalityName": "Dallas",
+          "location": {
+            "lat": 32.8471,
+            "lon": -96.8518
+          },
+          "countryCode": "US",
+          "timeZone": "America/Chicago"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 13:00Z",
+          "local": "2026-12-01 07:00-06:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 13:00Z",
+          "local": "2026-12-01 07:00-06:00"
+        },
+        "gate": "6",
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "KHOU",
+          "iata": "HOU",
+          "shortName": "Houston Hobby",
+          "fullName": "Houston, William P. Hobby",
+          "municipalityName": "Houston",
+          "location": {
+            "lat": 29.6454,
+            "lon": -95.2789
+          },
+          "countryCode": "US",
+          "timeZone": "America/Chicago"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 14:05Z",
+          "local": "2026-12-01 08:05-06:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 14:05Z",
+          "local": "2026-12-01 08:05-06:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "WN 1234",
+      "callSign": "SWA1234",
+      "status": "Expected",
+      "codeshareStatus": "IsOperator",
+      "aircraft": {
+        "reg": "N8601C",
+        "model": "Boeing 737-800"
+      },
+      "airline": {
+        "name": "Southwest Airlines",
+        "iata": "WN",
+        "icao": "SWA"
+      }
+    },
+    {
+      "isCargo": false,
+      "greatCircleDistance": {
+        "meter": 440000,
+        "km": 440,
+        "mile": 273,
+        "nm": 238,
+        "feet": 1443000
+      },
+      "departure": {
+        "airport": {
+          "icao": "KHOU",
+          "iata": "HOU",
+          "shortName": "Houston Hobby",
+          "fullName": "Houston, William P. Hobby",
+          "municipalityName": "Houston",
+          "location": {
+            "lat": 29.6454,
+            "lon": -95.2789
+          },
+          "countryCode": "US",
+          "timeZone": "America/Chicago"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 14:55Z",
+          "local": "2026-12-01 08:55-06:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 14:55Z",
+          "local": "2026-12-01 08:55-06:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "KMSY",
+          "iata": "MSY",
+          "shortName": "New Orleans",
+          "fullName": "New Orleans, Louis Armstrong International",
+          "municipalityName": "New Orleans",
+          "location": {
+            "lat": 29.9934,
+            "lon": -90.258
+          },
+          "countryCode": "US",
+          "timeZone": "America/Chicago"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 16:00Z",
+          "local": "2026-12-01 10:00-06:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 16:00Z",
+          "local": "2026-12-01 10:00-06:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "WN 1234",
+      "callSign": "SWA1234",
+      "status": "Expected",
+      "codeshareStatus": "IsOperator",
+      "aircraft": {
+        "reg": "N8601C",
+        "model": "Boeing 737-800"
+      },
+      "airline": {
+        "name": "Southwest Airlines",
+        "iata": "WN",
+        "icao": "SWA"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+/* Home frame. The frame itself is only a wrapper: every part is fixed to the window,
+ * and it carries --sheet-top (set by the sheet) and --panel-w for them. */
+html.lf-frame-on,
+html.lf-frame-on body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.lf-frame-on body {
+  background: var(--map-sea);
+}
+
+/* Light mode: a soft shade under the status bar so its white text reads over the map.
+ * The dark token is `none`. It sits above the map, below the buttons and the sheet. */
+.sh-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: calc(env(safe-area-inset-top, 0px) + 24px);
+  background: var(--statusbar-scrim);
+  pointer-events: none;
+}
+
+/* Tab pages carry no map: the page is the canvas. */
+html.lf-frame-on:has(.sh-frame--page) body {
+  background: var(--canvas);
+}
+
+/* The Map / Satellite and the globe / flat buttons sit left of the location button on home,
+ * so the credit and its (i) shift left by their two 44 px and 10 px gaps. A flight's page has none. */
+.sh-frame {
+  --mapstyle-shift: 108px;
+}
+.sh-frame--detail,
+.sh-frame--map-page {
+  --mapstyle-shift: 0px;
+}
+/* The Passport route map: the year chips take the top row, so the credit and its (i) move
+ * to the row under them, at the right, left of the Map / Satellite button. The visa map has none. */
+.sh-frame--map-page:has(.pm) {
+  --mapstyle-shift: 108px;
+}
+.sh-frame--map-page .sh-credit-i {
+  top: calc(var(--map-chrome-top) + 36px + 8px + 22px);
+  right: calc(10px + var(--mapstyle-shift) + env(safe-area-inset-right, 0px));
+}
+.sh-frame--map-page .sh-credit.sh-credit--sat {
+  top: calc(var(--map-chrome-top) + 36px + 8px + 44px + 8px);
+  right: calc(14px + env(safe-area-inset-right, 0px));
+}
+.sh-frame--map-page .sh-credit {
+  top: calc(var(--map-chrome-top) + 36px + 8px + 22px);
+  right: calc(10px + 32px + 4px + var(--mapstyle-shift) + env(safe-area-inset-right, 0px));
+}

@@ -1,0 +1,39 @@
+// Template config for self-hosters. Replace every REPLACE_WITH_* value before deploying (keep real values in a gitignored wrangler.production.jsonc).
+// Create the database with `wrangler d1 create jetward-db`, then paste its id below.
+// VAPID_PUBLIC_KEY is public config; the private key is the VAPID_PRIVATE_KEY secret (`wrangler secret put`).
+// Local dev and the tests override ENVIRONMENT and APP_ORIGIN (see the `dev` scripts and vitest.config.ts).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jetward",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // No CLI telemetry.
+  "send_metrics": false,
+  "minify": true,
+  // Workers Logs: free up to 200,000 events/day, 3-day retention.
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/s/*"]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_ORIGIN": "https://REPLACE_WITH_APP_HOST",
+    // Generate a VAPID key pair and paste the PUBLIC key here; without a real key web push stays off.
+    "VAPID_PUBLIC_KEY": "REPLACE_WITH_VAPID_PUBLIC_KEY",
+    // Satellite map style: EOX Sentinel-2 cloudless imagery (CC BY-NC-SA 4.0, non-commercial use only).
+    // "on" offers it in the app; anything else, or leaving the line out, keeps it off.
+    "SATELLITE_IMAGERY": "off"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jetward-db",
+      "database_id": "REPLACE_WITH_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["* * * * *"] }
+}

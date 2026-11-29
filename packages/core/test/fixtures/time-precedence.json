@@ -1,0 +1,33 @@
+[
+  {
+    "fn": "bestTime",
+    "name": "actual beats estimated, scheduled, and first-seen",
+    "input": { "firstSeen": 1000, "scheduled": 1100, "estimated": 1200, "actual": 1300 },
+    "expected": 1300
+  },
+  {
+    "fn": "bestTime",
+    "name": "estimated beats scheduled and first-seen",
+    "input": { "firstSeen": 1000, "scheduled": 1100, "estimated": 1200 },
+    "expected": 1200
+  },
+  {
+    "fn": "bestTime",
+    "name": "scheduled beats first-seen",
+    "input": { "firstSeen": 1000, "scheduled": 1100 },
+    "expected": 1100
+  },
+  {
+    "fn": "bestTime",
+    "name": "schedule moved: current scheduled wins over first-seen",
+    "input": { "firstSeen": 1000, "scheduled": 1400 },
+    "expected": 1400
+  },
+  {
+    "fn": "bestTime",
+    "name": "first-seen only",
+    "input": { "firstSeen": 1000 },
+    "expected": 1000
+  },
+  { "fn": "bestTime", "name": "nothing known", "input": {}, "expected": null }
+]

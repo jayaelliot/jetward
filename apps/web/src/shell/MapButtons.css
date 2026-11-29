@@ -1,0 +1,69 @@
+/* Map buttons: 44 px glass circles under the safe area, below the sheet. */
+.sh-mapbtns {
+  position: fixed;
+  z-index: var(--z-mapbtn);
+  top: var(--map-chrome-top);
+  display: grid;
+  gap: 10px;
+}
+.sh-mapbtns--right {
+  right: calc(14px + env(safe-area-inset-right, 0px));
+}
+/* Share sits left of More on a flight you travel on; buttons below stay at the edge. */
+.sh-mapbtns--right {
+  justify-items: end;
+}
+.sh-mapbtns__row {
+  display: flex;
+  gap: 10px;
+}
+.sh-mapbtns--left {
+  left: calc(14px + env(safe-area-inset-left, 0px));
+}
+
+/* Airport detail: fades in from the zoom where any detail can draw. Hidden, it
+ * keeps its place at the end of the column, so nothing above it moves. */
+.ui-glassbtn.sh-detailbtn {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out),
+    visibility 0s linear 0s;
+}
+.ui-glassbtn.sh-detailbtn.is-away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    visibility 0s linear var(--dur-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-glassbtn.sh-detailbtn,
+  .ui-glassbtn.sh-detailbtn.is-away {
+    transition: none;
+  }
+}
+
+/* The panel under the button: the Menu popover, holding switch rows instead of menu items. */
+.sh-detailwrap {
+  display: contents;
+}
+.ui-menu.sh-detailpanel {
+  min-width: 288px;
+  padding: 0;
+  overflow: hidden;
+}
+.sh-detailpanel__hint {
+  margin: 0;
+  padding: 12px 16px 4px;
+  font-size: calc(13 * var(--px));
+  color: var(--ink-3);
+}
+.sh-detailpanel__list {
+  display: grid;
+  background: var(--raised);
+  --group-bg: var(--raised);
+}
+.sh-detailpanel__list > .ui-switch + .ui-switch {
+  box-shadow: inset 0 0.5px 0 var(--hairline);
+}
