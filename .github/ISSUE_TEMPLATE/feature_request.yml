@@ -1,0 +1,29 @@
+name: Feature request
+description: An idea for something new
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a small hobby project with no roadmap promise. Describe the problem you want solved; small, focused
+        ideas are the easiest to accept.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you want solved?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you tried or considered instead?
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I would be willing to open a pull request for this

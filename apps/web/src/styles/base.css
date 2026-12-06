@@ -1,0 +1,257 @@
+/* base.css: reset, Dynamic Type root, text roles, focus, selection, scrollbar, .vh, motion.
+ * Loaded after tokens.css; applies app-wide. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Dynamic Type: 17 px root; on touch devices the user's iOS Body size. */
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+}
+@media (pointer: coarse) {
+  @supports (font: -apple-system-body) {
+    html {
+      /* biome-ignore lint/a11y/useGenericFontNames: a system font keyword, not a family; body sets the family */
+      font: -apple-system-body;
+    }
+  }
+}
+
+/* The root carries the canvas too: iOS fills the strips a Home Screen app can't draw into from
+ * the page background (WebKit bug 301994), and the bottom of every screen is the canvas sheet. */
+html {
+  background: var(--canvas);
+  /* Fixed like a native app (owner, 2026-11-08): no double-tap zoom anywhere. Pinch is blocked in
+   * main.tsx and by the viewport meta; the map canvas sets its own touch-action and still pinches. */
+  touch-action: manipulation;
+  /* No two-finger swipe to go back/forward on the Mac app (see lib/router.ts). */
+  overscroll-behavior-x: none;
+}
+/* iOS 26+ Home Screen apps (WebKit bugs 301108, 301994): with viewport-fit=cover and the
+ * translucent status bar, iOS can size the layout box a status-bar height short of the screen, so
+ * a strip at the bottom shows only the root background. A root taller by the top inset makes it
+ * size the box to the screen (field reports, e.g. github.com/kirinnee/ferretry/pull/668; checked
+ * there in the iOS 26.2 simulator). Elsewhere this computes to 100%. Admin › Screen details shows
+ * the gap on the device. */
+@media (display-mode: standalone) {
+  html {
+    min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px)));
+  }
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--ink);
+  caret-color: var(--accent);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  background: var(--canvas);
+}
+
+::selection {
+  background: var(--accent-tint);
+}
+
+/* Element reset: layouts set their own margins. */
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, fieldset) {
+  margin: 0;
+}
+/* Lists keep their semantics only with role="list" in Safari once the markers go. */
+:where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+:where(fieldset) {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+:where(legend) {
+  padding: 0;
+}
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+:where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Controls behave like native ones: a long press doesn't select the label or open a callout. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+:where(a) {
+  color: var(--accent-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(img, video, canvas) {
+  display: block;
+  max-width: 100%;
+}
+::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+/* Focus: one 2px accent ring at 2px offset. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+/* Links and buttons show the ring only for keyboard use (main.tsx sets data-kbd on a key press and
+   clears it on touch/click). Focus put back on a row or tab by code (return from a flight, a push
+   link, resuming the app) must not draw a blue box when nobody pressed a key. Text fields keep it. */
+:root:not([data-kbd]) :is(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: none;
+}
+/* Headings take focus only so VoiceOver starts there (tabindex=-1); they are not controls,
+   and Safari can show the ring after a programmatic focus (e.g. opening from a notification). */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Visually hidden, still read by screen readers. */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Text roles. Every size is calc(N * --px), N the HIG point size; display roles use the
+ * capped --px-cap. Margins are left to the layout. */
+.t-large {
+  font-size: calc(34 * var(--px-cap));
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.t-title1 {
+  font-size: calc(28 * var(--px));
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-title2 {
+  font-size: calc(22 * var(--px));
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+.t-title3 {
+  font-size: calc(20 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+.t-headline {
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.t-body {
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.t-subhead {
+  font-size: calc(15 * var(--px));
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.t-subhead a {
+  font-weight: 600;
+}
+.t-foot {
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.t-caption {
+  font-size: calc(12 * var(--px));
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.t-caps {
+  font-size: calc(11 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.t-ink2 {
+  color: var(--ink-2);
+}
+
+/* Numbers: tabular for anything that updates in place or sits in a column. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+/* Next-day arrival "+1". */
+.t-plus1 {
+  font-size: calc(11 * var(--px));
+  font-weight: 600;
+  color: var(--ink-2);
+  vertical-align: super;
+  line-height: 0;
+}
+
+/* Spinner (button loading, "Updating…"): static under Reduce Motion. */
+.spin {
+  animation: lf-spin 0.9s linear infinite;
+}
+@keyframes lf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Motion: each component carries its own Reduce Motion version (class rules outrank this
+ * zero-class net); the net stops whatever has none, plus the shared spinner and smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html *,
+  html *::before,
+  html *::after {
+    animation: none;
+    transition: none;
+  }
+}

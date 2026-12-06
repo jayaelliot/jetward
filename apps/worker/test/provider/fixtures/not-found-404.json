@@ -1,0 +1,9 @@
+{
+  "_note": "SYNTHETIC fixture hand-built from the public AeroDataBox OpenAPI schema (https://doc.aerodatabox.com/docs/openapi-rapidapi-v1.json, v1.15.4.0). Not a real API capture; flight data is invented.",
+  "http": {
+    "status": 404
+  },
+  "body": {
+    "message": "Flight not found (synthetic)"
+  }
+}

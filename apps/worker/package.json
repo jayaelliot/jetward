@@ -1,0 +1,31 @@
+{
+  "name": "@jetward/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --var ENVIRONMENT:local --var APP_ORIGIN:http://localhost:5173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "wrangler deploy --config wrangler.production.jsonc --env production",
+    "deploy:staging": "wrangler deploy --config wrangler.production.jsonc --env staging",
+    "deploy:production": "wrangler deploy --config wrangler.production.jsonc --env production",
+    "fixtures:trace": "node scripts/make-synthetic-trace.ts",
+    "demo:seed": "node scripts/demo-seed.ts",
+    "dev:fake": "wrangler dev dev/local.ts --var ENVIRONMENT:local --var APP_ORIGIN:http://localhost:8787"
+  },
+  "dependencies": {
+    "@jetward/core": "workspace:*",
+    "@jetward/push": "workspace:*",
+    "@simplewebauthn/server": "14.0.3",
+    "hono": "^4.13.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.5.1",
+    "@cloudflare/workers-types": "^5.20261104.1",
+    "vitest": "^5.1.0",
+    "wrangler": "4.157.0"
+  }
+}

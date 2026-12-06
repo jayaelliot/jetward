@@ -1,0 +1,69 @@
+{
+  "_note": "SYNTHETIC fixture hand-built from the public AeroDataBox OpenAPI schema (https://doc.aerodatabox.com/docs/openapi-rapidapi-v1.json, v1.15.4.0). Not a real API capture; flight data is invented.",
+  "http": {
+    "status": 200
+  },
+  "body": [
+    {
+      "isCargo": false,
+      "departure": {
+        "airport": {
+          "icao": "EHAM",
+          "iata": "AMS",
+          "shortName": "Amsterdam",
+          "fullName": "Amsterdam, Amsterdam Airport Schiphol",
+          "municipalityName": "Amsterdam",
+          "location": {
+            "lat": 52.3086,
+            "lon": 4.76389
+          },
+          "countryCode": "NL",
+          "timeZone": "Europe/Amsterdam"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 07:30Z",
+          "local": "2026-12-01 08:30+01:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 07:30Z",
+          "local": "2026-12-01 08:30+01:00"
+        },
+        "terminal": "1",
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "EGLL",
+          "iata": "LHR",
+          "shortName": "London Heathrow",
+          "fullName": "London, Heathrow",
+          "municipalityName": "London",
+          "location": {
+            "lat": 51.4706,
+            "lon": -0.461941
+          },
+          "countryCode": "GB",
+          "timeZone": "Europe/London"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 08:45Z",
+          "local": "2026-12-01 08:45+00:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 08:45Z",
+          "local": "2026-12-01 08:45+00:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "KL 1001",
+      "callSign": "KLM1001",
+      "status": "Canceled",
+      "codeshareStatus": "IsOperator",
+      "airline": {
+        "name": "KLM",
+        "iata": "KL",
+        "icao": "KLM"
+      }
+    }
+  ]
+}

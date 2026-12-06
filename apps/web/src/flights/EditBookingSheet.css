@@ -1,0 +1,24 @@
+/* Edit booking details. Fields on --raised, two to a row when they fit. */
+.eb-form {
+  display: grid;
+  gap: 16px;
+  padding-top: 4px;
+}
+.eb-lock,
+.eb-offline {
+  padding-inline: 16px;
+  color: var(--ink-2);
+}
+.eb-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 16px 12px;
+}
+.eb-one {
+  display: grid;
+}
+.eb-notes {
+  min-height: calc(4 * 1.3em + 22px);
+  resize: vertical;
+  font-family: inherit;
+}

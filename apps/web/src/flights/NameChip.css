@@ -1,0 +1,38 @@
+/* The friend's name chip: inline-flex, gap 4, padding 1 8 1 2, pill, --fill. */
+.nc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px 1px 2px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: calc(12 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+.nc__disc {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  color: var(--canvas);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+/* On the detail, above the pass: 13 pt, a 20 px disc. */
+.nc--lg {
+  margin-right: 0;
+  padding: 2px 10px 2px 3px;
+  font-size: calc(13 * var(--px));
+}
+.nc--lg .nc__disc {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}

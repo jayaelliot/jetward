@@ -1,0 +1,331 @@
+/* Settings: groups on --card; tokens only. Row, Switch and Group come from ui/.
+ * The list page is a short index of topics (tile rows); each topic is a page of its own. */
+.st-home {
+  display: grid;
+  gap: 24px;
+}
+
+/* Profile card on top of the list: opens Account. */
+.st-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 84px;
+  padding: 14px 16px;
+  border-radius: var(--r-card);
+  background-color: var(--card);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-press) var(--ease-out);
+}
+.st-profile:active {
+  background-color: color-mix(in srgb, var(--ink) 6%, var(--card));
+}
+@media (hover: hover) {
+  .st-profile:hover {
+    background-color: color-mix(in srgb, var(--ink) 4%, var(--card));
+  }
+}
+.st-profile::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline: 4px 2px;
+  border-top: 2px solid var(--ink-3);
+  border-right: 2px solid var(--ink-3);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.st-profile:focus-visible {
+  outline-offset: 2px;
+}
+.st-profile__text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.st-profile__name {
+  font-size: calc(22 * var(--px-cap));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.st-profile__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The initial disc: accent, light to deep, white letter. */
+.st-disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent) 62%, var(--on-accent)),
+    var(--accent-fill)
+  );
+  color: var(--on-accent);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.st-disc--md {
+  width: 60px;
+  height: 60px;
+  font-size: calc(26 * var(--px-cap));
+}
+.st-disc--lg {
+  width: 88px;
+  height: 88px;
+  font-size: calc(38 * var(--px-cap));
+}
+
+/* Account page header: disc, name, role, centred. */
+.st-acct {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding-block: 4px 0;
+  text-align: center;
+}
+.st-acct__name {
+  margin-top: 6px;
+}
+.st-role {
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background-color: var(--fill);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* Topic rows: a 30 px colour tile with a white glyph, as in the system Settings app. */
+.ui-row.st-nav {
+  min-height: 48px;
+  padding-block: 9px;
+}
+.st-nav .ui-row__icon {
+  width: 30px;
+}
+.ui-group > .ui-row--icon.st-nav + .ui-row--icon.st-nav::before {
+  left: 58px;
+}
+.st-tile {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--tile-glyph);
+}
+.st-tile--red {
+  background-color: var(--tile-red);
+}
+.st-tile--orange {
+  background-color: var(--tile-orange);
+}
+.st-tile--green {
+  background-color: var(--tile-green);
+}
+.st-tile--blue {
+  background-color: var(--tile-blue);
+}
+.st-tile--indigo {
+  background-color: var(--tile-indigo);
+}
+.st-tile--teal {
+  background-color: var(--tile-teal);
+}
+.st-tile--purple {
+  background-color: var(--tile-purple);
+}
+.st-tile--gray {
+  background-color: var(--tile-gray);
+}
+.st-nav .ui-row__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-nav--warn .ui-row__value {
+  color: var(--warn);
+}
+
+.st-version {
+  margin-top: -4px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* Status dot on the Notifications page's device row. */
+.st-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ink-3);
+}
+.st-dot--on {
+  background-color: var(--live);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 18%, transparent);
+}
+.st-dot--off {
+  background-color: var(--warn);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 18%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-dot--wait {
+    animation: st-pulse 1.2s var(--ease-in-out) infinite alternate;
+  }
+}
+@keyframes st-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+.st-sec {
+  display: grid;
+  gap: 12px;
+}
+.st-banner.ui-banner {
+  margin: 0;
+}
+
+.st-device__text,
+.st-linkrow {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-linkrow:active {
+  opacity: 0.6;
+}
+.st-edit__text {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.st-device {
+  gap: 12px;
+  padding-block: 8px;
+}
+.st-device .ui-btn {
+  flex: none;
+}
+
+/* Segmented controls sit under their label inside the group. */
+.st-seg {
+  display: grid;
+  gap: 6px;
+  padding: 10px 16px 12px;
+}
+.st-seg__label {
+  color: var(--ink-2);
+}
+.ui-group > .st-seg + .st-seg {
+  position: relative;
+}
+.ui-group > .st-seg + .st-seg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 16px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+/* Unit rows: the native select covers the row, the visible value and chevron sit beneath. */
+.st-select__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  font-size: 16px; /* keeps iOS from zooming the page on focus */
+}
+.st-select:has(.st-select__native:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--r-card);
+}
+.st-select:active {
+  background-color: var(--fill-2);
+}
+@media (hover: hover) {
+  .st-select:hover {
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+
+/* Plain actions inside a group: accent label. */
+.ui-row.st-action {
+  color: var(--accent-text);
+}
+.ui-row.st-action .ui-row__value {
+  color: var(--ink-2);
+}
+
+.st-note {
+  padding: 12px 16px;
+}
+.st-line {
+  display: block;
+}
+.st-line--warn {
+  color: var(--warn);
+}
+.st-line--bad {
+  color: var(--bad);
+}
+
+/* Edit mode of devices, and passkey rows: text, then small buttons. */
+.st-edit {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding-block: 6px;
+}
+.st-edit .ui-row__icon {
+  margin-inline-end: 4px;
+}
+.st-edit__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.st-edit__form {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  padding-block: 4px;
+  --group-bg: var(--canvas);
+}
+
+.st-err {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--bad);
+  font-weight: 600;
+}
+.st-err .ui-icon {
+  flex: none;
+  transform: translateY(0.12em);
+}
+
+/* Largest text sizes: topic summaries wrap instead of cutting off. */
+:root[data-type="ax"] .st-nav .ui-row__value {
+  white-space: normal;
+}

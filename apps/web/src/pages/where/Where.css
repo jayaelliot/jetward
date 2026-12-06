@@ -1,0 +1,400 @@
+/* Where can I go. Class prefix: wg-. */
+
+/* Entry swatch: a colour never appears without its word. */
+.wg-sw {
+  display: inline-block;
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background: var(--map-land);
+  box-shadow: inset 0 0 0 0.5px var(--hairline);
+}
+.wg-sw--lg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+/* The four map tiers: colour only. Home, visa-free and eTA share the free colour. */
+.wg-sw--home,
+.wg-sw--free,
+.wg-sw--eta {
+  background: var(--entry-free);
+}
+.wg-sw--voa,
+.wg-sw--evisa {
+  background: var(--entry-easy);
+}
+.wg-sw--required {
+  background: var(--entry-req);
+}
+.wg-sw--none {
+  background: var(--entry-none);
+}
+.wg-sw--nodata {
+  background: var(--map-land);
+}
+
+@media (prefers-contrast: more) {
+  .wg-sw {
+    box-shadow: inset 0 0 0 1px var(--ink-3);
+  }
+}
+
+/* Add a passport: a search field over one group of country rows. */
+.wg-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding-top: 4px;
+}
+.wg-add .ui-banner {
+  margin: 0;
+}
+.wg-add__check {
+  flex: none;
+  color: var(--accent);
+}
+
+/* The inline map: one still picture, no gestures; a tap opens the full-screen map. */
+.wg-map {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1 / 0.633;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--map-sea);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wg-map__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+.wg-map__sea {
+  fill: var(--map-sea);
+}
+.wg-c {
+  fill-rule: evenodd;
+  stroke: var(--map-sea);
+  stroke-linejoin: round;
+  /* stroke-width is set on the group in user units (MapSvg). */
+}
+.wg-c--free {
+  fill: var(--entry-free);
+}
+.wg-c--easy {
+  fill: var(--entry-easy);
+}
+.wg-c--req {
+  fill: var(--entry-req);
+}
+.wg-c--none {
+  fill: var(--entry-none);
+}
+.wg-c--land {
+  fill: var(--map-land);
+}
+.wg-home {
+  fill: none;
+  fill-rule: evenodd;
+  stroke: var(--entry-home);
+  stroke-linejoin: round;
+}
+.wg-bare {
+  fill: var(--map-land);
+  fill-rule: evenodd;
+}
+.wg-bare-coast {
+  fill: none;
+  stroke: var(--map-line);
+}
+.wg-map__tag {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--glass-solid);
+  color: var(--ink-2);
+  font-size: calc(12 * var(--px));
+  font-weight: 600;
+}
+.wg-map:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The four-swatch legend under the inline map. */
+.wg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+.wg-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The full-screen map: the stage is the map behind; this layer only holds the controls,
+ * so it lets every touch through except on them (the same arrangement as the Passport map). */
+.wg-vm {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-mapbtn);
+  pointer-events: none;
+}
+.wg-vm > * {
+  pointer-events: auto;
+}
+.wg-vm__close {
+  position: fixed;
+  top: var(--map-chrome-top);
+  left: calc(14px + env(safe-area-inset-left, 0px));
+}
+.wg-vm__bar {
+  position: fixed;
+  inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  inset-block-end: max(12px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* The two disclaimer lines: --ink-2, the source styled like the data credit link. */
+.wg-disc {
+  display: grid;
+  gap: 2px;
+  color: var(--ink-2);
+}
+.wg-disc__link {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink-2) 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+/* Country card. */
+.wg-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 4px;
+}
+.wg-card__head {
+  display: grid;
+  gap: 4px;
+  padding-inline: 16px;
+}
+.wg-card__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wg-card__title {
+  min-inline-size: 0;
+}
+.wg-card__notes {
+  display: grid;
+  gap: 8px;
+  padding-inline: 16px;
+  color: var(--ink-2);
+}
+.wg-best {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.wg-best__tick {
+  flex: none;
+  color: var(--accent);
+}
+
+/* The screen. */
+.wg-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 8px 12px 0;
+}
+.wg-sum {
+  display: grid;
+  gap: 2px;
+}
+.wg-hero {
+  font-size: calc(48 * var(--px-cap));
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.wg-sum__more {
+  color: var(--ink-2);
+}
+.wg-after {
+  margin-top: -4px;
+}
+.wg-seg {
+  margin-top: 4px;
+}
+.wg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wg-vm__bar .wg-chips {
+  justify-content: center;
+  padding: 8px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--canvas) 93%, transparent);
+  pointer-events: auto;
+}
+.wg-chip {
+  gap: 6px;
+}
+.wg-chip__n {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.wg-chip[aria-pressed="true"] .wg-chip__n {
+  color: inherit;
+  opacity: 0.75;
+}
+.wg-chip[aria-pressed="true"] .wg-sw {
+  box-shadow:
+    inset 0 0 0 0.5px var(--hairline),
+    0 0 0 1.5px var(--canvas);
+}
+.wg-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+.wg-with .ui-btn {
+  margin-inline-start: -8px;
+}
+.wg-with__note {
+  flex-basis: 100%;
+  color: var(--ink-2);
+}
+.wg-hint {
+  margin-top: -4px;
+  color: var(--ink-2);
+}
+.wg-credit {
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* List. */
+.wg-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.wg-list > .ui-field {
+  margin-bottom: -8px;
+}
+.wg-list__none {
+  padding: 8px 16px;
+  text-align: center;
+}
+.wg-row {
+  gap: 10px;
+}
+.wg-row .ui-row__label {
+  overflow-wrap: anywhere;
+}
+
+/* No passport. */
+.wg-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 12px 0;
+  text-align: center;
+}
+.wg-empty > .t-subhead {
+  max-inline-size: 32ch;
+  margin-bottom: 6px;
+}
+.wg-empty__disc {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-2);
+}
+.wg-empty .wg-after {
+  margin-top: 12px;
+}
+
+/* Loading. */
+.wg-skel {
+  display: grid;
+  gap: 16px;
+  animation: wg-pulse 1.4s ease-in-out infinite alternate;
+}
+.wg-skel__hero {
+  display: block;
+  inline-size: 96px;
+  block-size: 40px;
+  border-radius: 8px;
+  background: var(--fill);
+}
+.wg-skel__map {
+  display: block;
+  aspect-ratio: 1 / 0.633;
+  border-radius: var(--r-card);
+  background: var(--map-sea);
+}
+.wg-skel__rows {
+  display: grid;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  gap: 1px;
+}
+.wg-skel__rows span {
+  display: block;
+  block-size: 44px;
+  background: var(--fill);
+}
+@keyframes wg-pulse {
+  from {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-skel {
+    animation: none;
+  }
+}
+
+/* Entry line on the flight page. */
+.fd-entry__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  text-align: end;
+}
+/* A wrapper that must not change the page grid. */
+.wg-contents {
+  display: contents;
+}

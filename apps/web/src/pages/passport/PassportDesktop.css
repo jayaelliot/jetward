@@ -1,0 +1,276 @@
+.pd {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-mapbtn);
+  pointer-events: none;
+}
+.pd > * {
+  pointer-events: auto;
+}
+
+.pd-panel {
+  z-index: var(--z-sheet);
+}
+.pd-panel .pd-panel__body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 12px calc(12px + 62px + 24px + env(safe-area-inset-bottom, 0px));
+  -webkit-overflow-scrolling: touch;
+}
+.pd-panel .pd-panel__body .pt {
+  padding-top: 8px;
+}
+
+.pd-top-centre {
+  position: fixed;
+  top: calc(var(--map-chrome-top) + 4px);
+  left: calc(24px + var(--panel-w) + (100vw - var(--panel-w) - 38px) / 2);
+  /* Centred in the free area, but never over the map credit's (i), which stays top right:
+   * its left edge is 14 + 44 + 4 + 54 (--mapstyle-shift) + 32 = 148 px from the right, + 8 px air.
+   * Centre c = (vw + panel + 10) / 2, so half the width may be at most vw − 156 − c. */
+  width: min(560px, calc(100vw - var(--panel-w) - 10px - 312px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  /* Only the capsules take clicks: the empty row beside them is the map's. */
+  pointer-events: none;
+}
+.pd-top-centre > * {
+  pointer-events: auto;
+}
+.pd-chips {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  height: 36px;
+  margin: 0 auto;
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.pd-chips::-webkit-scrollbar {
+  display: none;
+}
+.pd-chip {
+  position: relative;
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 28px;
+  background: transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.pd-chip::before {
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+.pd-chip--on {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+/* The Visa view's filter chips: the phone map's bar look (.wg-vm__bar in Where.css). They wrap
+ * rather than scroll: every tier must be readable, it is the legend. The row is wider than the
+ * Routes one. While the list panel is open the chips move into the panel. */
+.pd-top-centre--visa {
+  /* Row 2 is under the credit's (i) and the List button (both 44 px tall), so it may span the free area. */
+  width: min(960px, calc(100vw - var(--panel-w) - 38px));
+}
+.pd-visabar {
+  max-width: 100%;
+  border-radius: var(--r-card);
+}
+.pd-visabar .wg-chips {
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--canvas) 93%, transparent);
+}
+.pd-mapstyle {
+  position: fixed;
+  display: flex;
+  gap: 10px;
+  top: var(--map-chrome-top);
+  right: 14px;
+}
+
+.pd-slot {
+  position: fixed;
+  left: calc(24px + var(--panel-w) + (100vw - var(--panel-w) - 38px) / 2);
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  /* The free width (window minus panel and margins) minus the Reset column on both sides
+     (2 x (14 + 44 + 8) = 132 px), so the slot never reaches the Reset button. */
+  width: min(720px, calc(100vw - var(--panel-w) - 38px - 132px));
+  transform: translateX(-50%);
+  container-type: inline-size;
+}
+.pd-slot .pm-card {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+}
+.pd-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 20px;
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+.pd-stat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.pd-stat__reading {
+  margin: 0;
+}
+.pd-stat__value {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pd-stat__value small {
+  margin-left: 2px;
+  color: var(--ink-2);
+  font-size: 0.58em;
+  font-weight: 600;
+}
+.pd-stat__label {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.pd-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+.pd-list {
+  position: fixed;
+  top: calc(var(--map-chrome-top) + 56px);
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 360px;
+  max-width: calc(100vw - var(--panel-w) - 48px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.pd-list__with {
+  margin: 0;
+  color: var(--ink-2);
+}
+.pd-reset {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.pd :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pd-panel :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 3 x 2 when the free width is under 760 px: the slot is then 760 - 132 = 628 px wide or less. */
+@container (max-width: 627px) {
+  .pd-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 6px;
+  }
+}
+
+@media (max-height: 559px) {
+  .pd-stats {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-chip {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .pd .ui-glassbtn {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+}
+
+/* Desktop Top lists rows and stamps are buttons: the phone markup is unchanged. */
+.bk-rank__item {
+  margin: 0;
+}
+.bk-rank__row--btn {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.bk-rank__row--btn:hover {
+  background: var(--fill);
+}
+.bk-stamp__fly {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.bk-stamp__fly:hover svg {
+  filter: brightness(1.06);
+}
+.pd-panel :is(.bk-rank__row--btn, .bk-stamp__fly):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

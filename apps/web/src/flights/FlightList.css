@@ -1,0 +1,98 @@
+/* Flight list on the home sheet. */
+.fl-list {
+  display: grid;
+}
+.fl-item {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.fl-item__inner {
+  min-height: 0;
+}
+/* Row added: grows from nothing with a fade, 240 ms. */
+.fl-item--new {
+  animation: fl-grow 240ms var(--ease-out);
+}
+.fl-item--new .fl-item__inner {
+  overflow: hidden;
+  animation: fl-fade 240ms var(--ease-out);
+}
+@keyframes fl-grow {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+@keyframes fl-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-item--new {
+    animation: none;
+  }
+}
+
+.fl-none {
+  padding: 12px 16px 12px var(--rail);
+  color: var(--ink-2);
+}
+
+.fl-past {
+  margin-top: 24px;
+}
+.fl-past__title {
+  padding: 0 18px 4px;
+}
+.fl-more {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px 10px var(--rail);
+  color: var(--accent-text);
+  font-weight: 400;
+  text-align: left;
+}
+@media (hover: hover) {
+  .fl-more:hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+
+/* Empty state */
+.fl-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 24px 8px;
+  text-align: center;
+}
+.fl-empty__disc {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-2);
+}
+.fl-empty__body {
+  max-width: 32ch;
+  margin-bottom: 12px;
+  color: var(--ink-2);
+}
+.fl-empty .ui-btn {
+  min-width: 200px;
+}
+
+/* Short screens: the disc goes so the whole empty state fits above the tab bar at the low detent. */
+@media (max-height: 640px) {
+  .fl-empty {
+    padding-top: 12px;
+  }
+  .fl-empty__disc {
+    display: none;
+  }
+}

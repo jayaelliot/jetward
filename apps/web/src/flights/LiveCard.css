@@ -1,0 +1,114 @@
+/*
+ * The Live card: a 2 x 2 grid of readouts (label above value), an extras line and a
+ * footer on a flight-sheet card. In an emergency the title and the alert line take --bad on a
+ * faint --bad tint of the card, as the Banner's bad tone does.
+ */
+.lv {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 12px;
+}
+.lv--bad {
+  background: color-mix(in srgb, var(--bad) 10%, var(--card));
+}
+.fd-live__title--bad {
+  color: var(--bad);
+}
+.lv-alert {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  font-size: calc(15 * var(--px));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--bad);
+}
+.lv-alert__icon {
+  display: flex;
+  align-items: center;
+  height: 1.35em;
+}
+.lv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin: 0;
+}
+.lv-tile {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.lv-tile dt {
+  color: var(--ink-2);
+}
+.lv-tile dd {
+  margin: 0;
+}
+.lv-value {
+  font-size: calc(22 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lv-value--none,
+.lv-grid--dim .lv-value {
+  color: var(--ink-2);
+}
+.lv-empty {
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.lv-extras,
+.lv-footer {
+  color: var(--ink-2);
+}
+.lv-extras {
+  margin-top: -2px;
+}
+.lv-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0;
+  padding-top: 10px;
+  box-shadow: inset 0 0.5px 0 var(--hairline);
+}
+.lv-resume {
+  margin: -8px 0 -8px 4px;
+}
+
+/* Inbound variant: the title is a button; the knock-on line sits above the footer. */
+.lv-titlebtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lv-titlebtn__go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.lv-knock {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink-2);
+}

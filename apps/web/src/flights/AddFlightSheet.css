@@ -1,0 +1,192 @@
+/* Add flight: a large modal. Groups and fields sit on --raised (ModalSheet sets
+ * --group-bg). Tokens only; no new colours. */
+.af-content {
+  outline: none;
+}
+.af-form,
+.af-pick,
+.af-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding-top: 4px;
+}
+.af-form .af-banner,
+.af-pick .af-banner {
+  margin: 0;
+}
+.af-muted {
+  color: var(--ink-2);
+}
+
+/* Pick: the found legs as mini rows. */
+.af-pick__head {
+  display: grid;
+  gap: 4px;
+  padding-inline: 16px;
+}
+.af-cand {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px 12px 16px;
+  text-align: start;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color var(--dur-press) var(--ease-out);
+}
+.af-cand + .af-cand::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 16px;
+  border-top: 0.5px solid var(--hairline);
+  pointer-events: none;
+}
+.af-cand {
+  cursor: pointer;
+}
+.af-cand:active:not(:has(:disabled)) {
+  background-color: var(--fill-2);
+}
+@media (hover: hover) {
+  .af-cand:hover:not(:has(:disabled)) {
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+.af-cand:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--r-card);
+}
+.af-cand__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  appearance: none;
+}
+.af-cand__radio:focus-visible {
+  outline: none;
+}
+.af-cand__body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.af-cand__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  color: var(--ink-2);
+}
+.af-cand__to {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.af-cand__time {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.af-cand__check {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.af-warn {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-inline: 16px;
+  color: var(--warn);
+}
+.af-warn .ui-icon {
+  flex: none;
+  transform: translateY(0.12em);
+}
+.af-warn a {
+  font-weight: 600;
+}
+.af-role {
+  display: grid;
+  gap: 6px;
+}
+
+/* Manual: label left, value right, on grouped rows. */
+.af-row {
+  cursor: text;
+}
+.af-row .ui-row__label {
+  display: grid;
+  flex: 0 1 auto;
+  max-width: 55%;
+}
+.af-row__sub {
+  color: var(--ink-2);
+}
+.af-row__input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: end;
+  caret-color: var(--accent);
+  appearance: none;
+}
+.af-row__input:focus-visible {
+  outline: none;
+}
+.af-row:has(.af-row__input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--r-card);
+}
+.af-row__input::-webkit-date-and-time-value {
+  text-align: end;
+}
+.af-row__input[type="time"] {
+  font-variant-numeric: tabular-nums;
+}
+.af-picked__iata {
+  font-weight: 600;
+  color: var(--ink);
+}
+.af-note {
+  padding-inline: 16px;
+  color: var(--ink-2);
+}
+
+/* Airport search. */
+.af-match {
+  align-items: baseline;
+}
+.af-match__iata {
+  flex: none;
+  width: 3.1em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.af-match__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.af-match__where {
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--ink-2);
+}

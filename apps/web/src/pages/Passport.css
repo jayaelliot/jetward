@@ -1,0 +1,767 @@
+/* Passport tab: the closed cover, centred, max-width 340, and the booklet it opens
+ * into. The cover is a flat matte object in the cover tokens: no foil, no gradient, no sheen. */
+.pt {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  /* The bar row is gone, so this space keeps the closed cover about centred between
+   * the status bar and the tab bar, and the first booklet card clear of the strip's 16 px fade
+   * (4 px body padding + 52 px). One value for every state, so opening the cover never jumps. */
+  padding-top: 52px;
+}
+.pt-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Short screens (320 × 568, 375 × 667): the cover shrinks so the line under it clears the tab
+   * bar without scrolling. 178 px = the padding (52 + 4), the gap (24) and the tab-bar
+   * clearance (98); 60 pt = three lines of the caption. Never under 200 px wide. */
+  width: min(
+    100%,
+    340px,
+    max(
+      200px,
+      calc(
+        (
+          var(--app-h, 100dvh) -
+          178px -
+          60 *
+          var(--px) -
+          env(safe-area-inset-top, 0px) -
+          env(safe-area-inset-bottom, 0px)
+        ) *
+        0.71
+      )
+    )
+  );
+  aspect-ratio: 0.71;
+  padding: 30px 26px 26px 38px;
+  border-radius: 8px 22px 22px 8px;
+  background: var(--cover);
+  color: var(--cover-ink);
+  box-shadow:
+    var(--shadow-2),
+    inset 0 0 0 0.5px var(--cover-edge),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.1);
+}
+/* The hinge: a hairline 14 px from the spine. */
+.pt-cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 1px;
+  background: var(--cover-edge);
+}
+.pt-cover__head {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+.pt-cover__title {
+  display: block;
+  margin: 0;
+  font-size: calc(34 * var(--px-cap));
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+  color: var(--cover-ink);
+}
+.pt-cover__sub {
+  display: block;
+  margin: 0;
+  font-size: calc(15 * var(--px));
+  line-height: 1.3;
+  color: var(--cover-hint);
+}
+/* In the flow between the title and the name, so space-between centres it vertically and
+ * align-self centres it across the cover (right of the hinge). The viewBox is cropped to the fan. */
+.pt-cover__mark {
+  position: relative;
+  align-self: center;
+  width: 84%;
+  min-height: 0;
+  height: auto;
+  color: var(--cover-mark);
+}
+.pt-cover__name {
+  display: block;
+  position: relative;
+  min-height: 1.3em;
+  margin: 0;
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--cover-ink);
+}
+.pt-line {
+  max-width: 340px;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---- The cover as a button, and its foot ---------------------------------------------------- */
+.pt-cover--button {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.pt-cover--button:active {
+  transform: scale(0.98);
+}
+.pt-cover__foot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pt-cover__holder {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pt-cover__no {
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--cover-hint);
+  font-variant-numeric: tabular-nums;
+}
+.pt-cover__hint {
+  flex: none;
+  font-size: calc(13 * var(--px));
+  line-height: 1.3;
+  color: var(--cover-hint);
+  font-variant-numeric: tabular-nums;
+}
+.pt-cover__click {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pt-cover__tap {
+    display: none;
+  }
+  .pt-cover__click {
+    display: inline;
+  }
+}
+
+/* ---- Booklet: the cover swings open on its spine over the pages ------------------------------ */
+.bk {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.bk--opening > *,
+.bk--closing > * {
+  grid-area: 1 / 1;
+}
+.pt-cover--over {
+  z-index: 1;
+  align-self: start;
+  pointer-events: none;
+  transform: perspective(1400px) rotateY(0deg);
+  transition: transform var(--dur-flip) var(--ease-drawer);
+}
+.pt-cover--over.pt-cover--turned {
+  transform: perspective(1400px) rotateY(-165deg);
+}
+.bk-pages {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 430px;
+  text-align: start;
+}
+.bk--closing .bk-pages {
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+@keyframes bk-under {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes bk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* ---- Pages ----------------------------------------------------------------------------------- */
+.bk-page {
+  min-width: 0;
+  padding: 22px 20px;
+  border-radius: 8px 22px 22px 8px;
+  background: var(--card);
+  box-shadow:
+    var(--shadow-1),
+    inset 0 0 0 0.5px var(--hairline);
+  transform-origin: center top;
+}
+/* Zero specificity, so each element's own margin rule below wins. */
+:where(.bk-page) :where(h2, h3, p) {
+  margin: 0;
+}
+.bk-page h2:focus {
+  outline: none;
+}
+.bk--opening .bk-page {
+  animation: bk-rise var(--dur-flip) var(--ease-drawer) both;
+}
+.bk--opening .bk-page:first-child {
+  animation-name: bk-under;
+}
+.bk-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bk-title__sub {
+  flex: none;
+  color: var(--ink-2);
+}
+
+/* Holder */
+.bk-holder__id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bk-disc {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.bk-holder__who {
+  min-width: 0;
+}
+.bk-holder__since {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+.bk-hero {
+  margin-top: 24px;
+  font-size: calc(48 * var(--px-cap));
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.bk-hero small {
+  margin-left: 0.18em;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.bk-hero__sub {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+.bk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 12px;
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 0.5px solid var(--hairline);
+}
+.bk-stat dt {
+  color: var(--ink-2);
+}
+.bk-stat dd {
+  margin: 4px 0 0;
+}
+.bk-stat__v {
+  display: block;
+  font-size: calc(22 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bk-stat__v small {
+  margin-left: 1px;
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.bk-stat__sub {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.bk-ident {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--hairline);
+  color: var(--ink-2);
+}
+
+/* Visa pages */
+.bk-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 8px;
+  margin-top: 8px;
+}
+.bk-stamp {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.bk-stamp svg {
+  display: block;
+  width: min(84px, 100%);
+  height: auto;
+  overflow: visible;
+  transform: rotate(var(--tilt, -4deg));
+}
+.bk-stamp figcaption {
+  max-width: 100%;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+.bk-visa__note {
+  margin-top: 18px;
+  color: var(--ink-2);
+}
+.bk-hero__part {
+  white-space: nowrap;
+}
+.bk-visa__foot {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--hairline);
+  color: var(--ink-2);
+}
+.bk-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 0.5px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: calc(10 * var(--px));
+}
+.bk-stamps + .bk-visa__note {
+  padding-top: 14px;
+  border-top: 0.5px solid var(--hairline);
+}
+/* ---- Stamps, Records and Top lists: rows of disclosures ------------------------ */
+.bk-years {
+  margin-top: 8px;
+}
+.bk-top .bk-years,
+.bk-records .bk-years {
+  margin-top: 12px;
+}
+.dsc__row--still {
+  cursor: default;
+}
+.dsc__row--still:hover,
+.dsc__row--still:active {
+  background: none;
+}
+.yr__main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.yr__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.yr__year {
+  font-size: calc(22 * var(--px));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.yr__sub {
+  color: var(--ink-2);
+}
+/* The mini strip: up to five stamps overlapping by 6 px, in their own ink. It fades out while the
+ * year is open, since the stamps are then on show below. */
+.yr__strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  transition: opacity 150ms var(--ease-out);
+}
+.dsc--open > .dsc__row .yr__strip {
+  opacity: 0;
+}
+.yr__st {
+  display: block;
+  width: 30px;
+  flex: none;
+}
+.yr__st + .yr__st {
+  margin-left: -6px;
+}
+.yr__st svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: rotate(var(--tilt, -4deg));
+}
+.yr__more {
+  margin-left: 6px;
+  color: var(--ink-2);
+}
+.yr__more--narrow {
+  display: none;
+}
+@media (max-width: 359px) {
+  .yr__st--fifth,
+  .yr__more--wide {
+    display: none;
+  }
+  .yr__more--narrow {
+    display: inline;
+  }
+}
+
+/* The stamps of an open year ink in whenever the year opens (the animation restarts as the
+ * panel's open class comes back). Right after the cover opens they wait for the cover. */
+.dsc--open .bk-stamp svg {
+  animation: bk-ink 340ms calc(60ms + var(--i, 0) * 55ms) var(--ease-out) both;
+}
+.bk--fresh:not(.bk--settled) .dsc--open .bk-stamp svg {
+  animation-delay: calc(420ms + var(--i, 0) * 55ms);
+}
+@keyframes bk-ink {
+  from {
+    opacity: 0;
+    transform: scale(1.18) rotate(calc(var(--tilt, -4deg) - 5deg));
+  }
+}
+
+/* Routes: the map runs edge to edge in the home-map tokens. */
+.bk-routes__map {
+  display: block;
+  position: relative;
+  width: calc(100% + 40px);
+  margin: 16px -20px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+}
+/* Part B hook: the whole map is a button once the page passes onExpand. */
+.bk-routes__map--btn {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bk-routes__expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  color: var(--ink);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.bk-routes__map--btn:active .bk-routes__expand {
+  transform: scale(0.94);
+}
+.bk-map {
+  aspect-ratio: 1 / 0.62;
+  background: var(--map-sea);
+  overflow: hidden;
+}
+.bk-map__svg {
+  display: block;
+}
+.bk-map__sea {
+  fill: var(--map-sea);
+}
+.bk-map__land {
+  fill: var(--map-land);
+}
+.bk-map__coast {
+  fill: none;
+  stroke: var(--map-line);
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+.bk-map__arcs path {
+  fill: none;
+  stroke: var(--map-route);
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+.bk-map__apt {
+  fill: var(--map-apt-fill);
+  stroke: var(--map-apt-ring);
+  stroke-width: 1.25px;
+}
+.bk-map__home {
+  fill: var(--accent);
+  stroke: var(--card);
+  stroke-width: 2px;
+}
+.bk-map__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  fill: var(--map-label);
+  stroke: var(--map-halo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.bk-map__label--home {
+  fill: var(--map-label-strong);
+}
+.bk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+.bk-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bk-legend__line {
+  fill: none;
+  stroke: var(--map-route);
+  stroke-linecap: round;
+}
+.bk-facts {
+  margin: 0;
+}
+.bk-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--hairline);
+}
+.bk-fact:last-child {
+  border-bottom: 0;
+}
+.bk-fact__label {
+  color: var(--ink-2);
+}
+.bk-fact__value {
+  min-width: 0;
+  margin: 0;
+  font-size: calc(15 * var(--px));
+  line-height: 1.25;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.bk-fact__note {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.bk-rank {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-rank__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.bk-rank--wide .bk-rank__row {
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr) auto;
+}
+.bk-rank__label {
+  display: grid;
+  min-width: 0;
+}
+.bk-rank__name {
+  overflow: hidden;
+  font-size: calc(15 * var(--px));
+  line-height: 1.3;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bk-rank__note {
+  color: var(--ink-2);
+}
+.bk-rank__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.bk-rank__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.bk-rank__n {
+  min-width: 2ch;
+  font-size: calc(15 * var(--px));
+  font-weight: 600;
+  text-align: right;
+}
+/* ---- Where can I go ------------------------------------------------------------------- */
+.bk-where {
+  padding: 0;
+  overflow: hidden;
+}
+.bk-where__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-press) var(--ease-out);
+}
+.bk-where__row:active {
+  background: var(--fill);
+}
+@media (hover: hover) {
+  .bk-where__row:hover {
+    background: color-mix(in srgb, var(--fill) 55%, transparent);
+  }
+  .bk-where__row:active {
+    background: var(--fill);
+  }
+}
+.bk-where__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--accent);
+}
+.bk-where__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.bk-where__title {
+  font-size: calc(17 * var(--px));
+  line-height: 1.3;
+  font-weight: 600;
+}
+.bk-where__sub {
+  color: var(--ink-2);
+}
+.bk-where__chev {
+  flex: none;
+  color: var(--ink-3);
+}
+.bk-close {
+  justify-self: center;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+
+/*
+ * A stamp not seen before is pressed on: it comes down from above the page,
+ * a little too big and turned, lands slightly squashed and settles. Then a "New" tag under it
+ * for the rest of the session. Runs after the cover and the ink-in, so it reads as the last act.
+ */
+.bk .dsc--open .bk-stamp.bk-stamp--new svg {
+  animation: bk-press 520ms calc(760ms + var(--i, 0) * 90ms) cubic-bezier(0.3, 0.7, 0.2, 1.2) both;
+}
+.bk--settled .dsc--open .bk-stamp.bk-stamp--new svg {
+  animation-delay: calc(60ms + var(--i, 0) * 90ms);
+}
+@keyframes bk-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.75) rotate(calc(var(--tilt, -4deg) + 9deg));
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.93) rotate(var(--tilt, -4deg));
+  }
+  100% {
+    transform: scale(1) rotate(var(--tilt, -4deg));
+  }
+}
+.bk-stamp__new {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-cover--button,
+  .pt-cover--over {
+    transition: none;
+  }
+  .dsc--open .bk-stamp svg,
+  .bk .dsc--open .bk-stamp.bk-stamp--new svg {
+    animation: none;
+  }
+  .yr__strip {
+    transition: none;
+  }
+  .bk--fresh .bk-pages {
+    animation: bk-fade var(--dur-fast) linear both;
+  }
+}
+@keyframes bk-fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@jetward/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.sw.json"
+  },
+  "dependencies": {
+    "@jetward/core": "workspace:*",
+    "@simplewebauthn/browser": "^14.0.0",
+    "idb": "8.0.4",
+    "maplibre-gl": "^6.16.0",
+    "preact": "11.1.1"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "vite": "8.3.5",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "^5.1.0",
+    "workbox-precaching": "7.4.1"
+  }
+}

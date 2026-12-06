@@ -1,0 +1,283 @@
+{
+  "_note": "SYNTHETIC fixture hand-built from the public AeroDataBox OpenAPI schema (https://doc.aerodatabox.com/docs/openapi-rapidapi-v1.json, v1.15.4.0). Not a real API capture; flight data is invented.",
+  "http": {
+    "status": 200
+  },
+  "body": [
+    {
+      "isCargo": false,
+      "greatCircleDistance": {
+        "meter": 370400,
+        "km": 370.4,
+        "mile": 230.1,
+        "nm": 200,
+        "feet": 1215223
+      },
+      "departure": {
+        "airport": {
+          "icao": "EGLL",
+          "iata": "LHR",
+          "shortName": "London Heathrow",
+          "fullName": "London, Heathrow",
+          "municipalityName": "London",
+          "location": {
+            "lat": 51.4706,
+            "lon": -0.461941
+          },
+          "countryCode": "GB",
+          "timeZone": "Europe/London"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 04:30Z",
+          "local": "2026-12-01 04:30+00:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 04:38Z",
+          "local": "2026-12-01 04:38+00:00"
+        },
+        "runwayTime": {
+          "utc": "2026-12-01 04:49Z",
+          "local": "2026-12-01 04:49+00:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "EHAM",
+          "iata": "AMS",
+          "shortName": "Amsterdam",
+          "fullName": "Amsterdam, Amsterdam Airport Schiphol",
+          "municipalityName": "Amsterdam",
+          "location": {
+            "lat": 52.3086,
+            "lon": 4.76389
+          },
+          "countryCode": "NL",
+          "timeZone": "Europe/Amsterdam"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 06:00Z",
+          "local": "2026-12-01 07:00+01:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 06:12Z",
+          "local": "2026-12-01 07:12+01:00"
+        },
+        "runwayTime": {
+          "utc": "2026-12-01 06:05Z",
+          "local": "2026-12-01 07:05+01:00"
+        },
+        "terminal": "1",
+        "gate": "D07",
+        "quality": ["Basic", "Live"]
+      },
+      "number": "KL 1000",
+      "callSign": "KLM1000",
+      "status": "Arrived",
+      "codeshareStatus": "IsOperator",
+      "aircraft": {
+        "reg": "PH-EXA",
+        "model": "Embraer 190"
+      },
+      "airline": {
+        "name": "KLM",
+        "iata": "KL",
+        "icao": "KLM"
+      }
+    },
+    {
+      "isCargo": false,
+      "departure": {
+        "airport": {
+          "icao": "EGLL",
+          "iata": "LHR",
+          "shortName": "London Heathrow",
+          "fullName": "London, Heathrow",
+          "municipalityName": "London",
+          "location": {
+            "lat": 51.4706,
+            "lon": -0.461941
+          },
+          "countryCode": "GB",
+          "timeZone": "Europe/London"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 04:30Z",
+          "local": "2026-12-01 04:30+00:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 04:38Z",
+          "local": "2026-12-01 04:38+00:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "EHAM",
+          "iata": "AMS",
+          "shortName": "Amsterdam",
+          "fullName": "Amsterdam, Amsterdam Airport Schiphol",
+          "municipalityName": "Amsterdam",
+          "location": {
+            "lat": 52.3086,
+            "lon": 4.76389
+          },
+          "countryCode": "NL",
+          "timeZone": "Europe/Amsterdam"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 06:00Z",
+          "local": "2026-12-01 07:00+01:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 06:12Z",
+          "local": "2026-12-01 07:12+01:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "DL 9870",
+      "callSign": "KLM1000",
+      "status": "Arrived",
+      "codeshareStatus": "IsCodeshared",
+      "aircraft": {
+        "reg": "PH-EXA",
+        "model": "Embraer 190"
+      },
+      "airline": {
+        "name": "Delta Air Lines",
+        "iata": "DL",
+        "icao": "DAL"
+      }
+    },
+    {
+      "isCargo": false,
+      "departure": {
+        "airport": {
+          "icao": "EHAM",
+          "iata": "AMS",
+          "shortName": "Amsterdam",
+          "fullName": "Amsterdam, Amsterdam Airport Schiphol",
+          "municipalityName": "Amsterdam",
+          "location": {
+            "lat": 52.3086,
+            "lon": 4.76389
+          },
+          "countryCode": "NL",
+          "timeZone": "Europe/Amsterdam"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 07:30Z",
+          "local": "2026-12-01 08:30+01:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 07:40Z",
+          "local": "2026-12-01 08:40+01:00"
+        },
+        "terminal": "1",
+        "gate": "D07",
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "EGLL",
+          "iata": "LHR",
+          "shortName": "London Heathrow",
+          "fullName": "London, Heathrow",
+          "municipalityName": "London",
+          "location": {
+            "lat": 51.4706,
+            "lon": -0.461941
+          },
+          "countryCode": "GB",
+          "timeZone": "Europe/London"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 08:45Z",
+          "local": "2026-12-01 08:45+00:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 08:55Z",
+          "local": "2026-12-01 08:55+00:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "KL 1001",
+      "callSign": "KLM1001",
+      "status": "Boarding",
+      "codeshareStatus": "IsOperator",
+      "aircraft": {
+        "reg": "PH-EXA",
+        "model": "Embraer 190"
+      },
+      "airline": {
+        "name": "KLM",
+        "iata": "KL",
+        "icao": "KLM"
+      }
+    },
+    {
+      "isCargo": false,
+      "departure": {
+        "airport": {
+          "icao": "EGLL",
+          "iata": "LHR",
+          "shortName": "London Heathrow",
+          "fullName": "London, Heathrow",
+          "municipalityName": "London",
+          "location": {
+            "lat": 51.4706,
+            "lon": -0.461941
+          },
+          "countryCode": "GB",
+          "timeZone": "Europe/London"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 19:00Z",
+          "local": "2026-12-01 19:00+00:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 19:00Z",
+          "local": "2026-12-01 19:00+00:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "arrival": {
+        "airport": {
+          "icao": "EHAM",
+          "iata": "AMS",
+          "shortName": "Amsterdam",
+          "fullName": "Amsterdam, Amsterdam Airport Schiphol",
+          "municipalityName": "Amsterdam",
+          "location": {
+            "lat": 52.3086,
+            "lon": 4.76389
+          },
+          "countryCode": "NL",
+          "timeZone": "Europe/Amsterdam"
+        },
+        "scheduledTime": {
+          "utc": "2026-12-01 21:15Z",
+          "local": "2026-12-01 22:15+01:00"
+        },
+        "revisedTime": {
+          "utc": "2026-12-01 21:15Z",
+          "local": "2026-12-01 22:15+01:00"
+        },
+        "quality": ["Basic", "Live"]
+      },
+      "number": "KL 1002",
+      "callSign": "KLM1002",
+      "status": "Expected",
+      "codeshareStatus": "IsOperator",
+      "aircraft": {
+        "reg": "PH-EXA",
+        "model": "Embraer 190"
+      },
+      "airline": {
+        "name": "KLM",
+        "iata": "KL",
+        "icao": "KLM"
+      }
+    }
+  ]
+}

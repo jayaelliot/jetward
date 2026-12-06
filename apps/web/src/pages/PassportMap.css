@@ -1,0 +1,229 @@
+/* The Passport's full-screen route map. The map is the stage behind; this
+ * layer only holds the controls, so it lets every touch through except on them. */
+.pm {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-mapbtn);
+  pointer-events: none;
+}
+.pm > * {
+  pointer-events: auto;
+}
+
+.pm-close {
+  position: fixed;
+  top: var(--map-chrome-top);
+  left: calc(14px + env(safe-area-inset-left, 0px));
+}
+
+/* Map / Satellite: on the row under the chips, at the right; the credit's (i) sits left of it. */
+.pm-mapstyle {
+  position: fixed;
+  display: flex;
+  gap: 10px;
+  top: calc(var(--map-chrome-top) + 36px + 8px);
+  right: calc(14px + env(safe-area-inset-right, 0px));
+}
+
+/* Year chips: one glass capsule, 36 px tall, scrolling sideways when the years don't fit. */
+.pm-chips {
+  position: fixed;
+  top: calc(var(--map-chrome-top) + 4px);
+  left: calc(14px + 44px + 10px + env(safe-area-inset-left, 0px));
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  width: fit-content;
+  max-width: calc(
+    100vw -
+    14px -
+    44px -
+    10px -
+    14px -
+    env(safe-area-inset-left, 0px) -
+    env(safe-area-inset-right, 0px)
+  );
+  margin-left: auto;
+}
+.pm-chips::-webkit-scrollbar {
+  display: none;
+}
+.pm-chip {
+  position: relative;
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--ink-2);
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+/* A taller target than the pill: 44 px with the capsule's own padding. */
+.pm-chip::before {
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+.pm-chip--on {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+.pm-chip:focus-visible,
+.pm-link:focus-visible,
+.pm-row:focus-visible,
+.pm-x:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The info card: solid, never glass. */
+.pm-card {
+  position: fixed;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  padding: 14px 16px 12px;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  max-height: 60%;
+  overflow: hidden;
+}
+.pm-card--list {
+  display: flex;
+  flex-direction: column;
+  height: min(60%, 420px);
+}
+.pm-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pm-card__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pm-card p {
+  margin: 0;
+}
+.pm-ink2 {
+  color: var(--ink-2);
+}
+.pm-gap {
+  margin-top: 2px;
+}
+.pm-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+.pm-link {
+  flex: none;
+  min-height: 44px;
+  margin: -10px -6px -10px 0;
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+  -webkit-tap-highlight-color: transparent;
+}
+.pm-x {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -3px -6px 0 0;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  background: var(--fill);
+  -webkit-tap-highlight-color: transparent;
+}
+.pm-x svg {
+  width: 16px;
+  height: 16px;
+}
+/* A 44 px target around the 28 px button. */
+.pm-x::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.pm-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.pm-card--list .pm-list {
+  flex: 1;
+}
+.pm-list--short {
+  margin-top: 8px;
+}
+.pm-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 0;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  border-top: 0.5px solid var(--hairline);
+  -webkit-tap-highlight-color: transparent;
+}
+.pm-row__n {
+  color: var(--ink-2);
+}
+
+/* Mac: the card is a 360 px panel at the bottom left; the chips sit top centre. */
+@media (min-width: 720px) {
+  .pm-card {
+    right: auto;
+    width: 360px;
+    left: calc(12px + env(safe-area-inset-left, 0px));
+  }
+  .pm-chips {
+    left: 50%;
+    right: auto;
+    margin-left: 0;
+    transform: translateX(-50%);
+    max-width: min(560px, calc(100vw - 2 * (14px + 44px + 10px)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-chip {
+    transition: none;
+  }
+}

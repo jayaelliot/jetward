@@ -1,0 +1,78 @@
+/* Toast: a glass capsule at the bottom centre, 12 px above the tab bar (or
+ * above the safe area where there's no tab bar). The shell can move it with --toast-bottom. */
+.ui-toasts {
+  position: fixed;
+  z-index: var(--z-toast);
+  left: 0;
+  right: 0;
+  bottom: var(
+    --toast-bottom,
+    calc(max(12px, env(safe-area-inset-bottom, 0px) - 12px) + 62px + 12px)
+  );
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+.ui-toasts--bare {
+  bottom: var(--toast-bottom, calc(env(safe-area-inset-bottom, 0px) + 12px));
+}
+.ui-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: var(--r-card);
+  font-size: calc(15 * var(--px));
+  line-height: 1.35;
+  color: var(--ink);
+  pointer-events: auto;
+  touch-action: none;
+  animation: ui-toast-in 240ms var(--ease-out);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+.ui-toast--leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-duration: 160ms;
+  pointer-events: none;
+}
+.ui-toast--dragging {
+  transition: none;
+}
+.ui-toast__text {
+  flex: 1;
+  min-width: 0;
+}
+.ui-toast__action {
+  flex: none;
+  min-height: 44px;
+  margin: -12px -8px -12px 0;
+  padding-inline: 8px;
+  font-weight: 600;
+  color: var(--accent-text);
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast {
+    animation-name: ui-toast-fade;
+  }
+  .ui-toast--leaving {
+    transform: none;
+  }
+}
+@keyframes ui-toast-fade {
+  from {
+    opacity: 0;
+  }
+}

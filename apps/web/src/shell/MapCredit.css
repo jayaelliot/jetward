@@ -1,0 +1,111 @@
+/* Map credit: on the top row, left of the location button. The
+ * full text shows when the app opens and folds into the ⓘ (MapCredit.tsx); the ⓘ always stays.
+ * Where the Map / Satellite button sits left of the location button (home, the Passport map),
+ * --mapstyle-shift (AppFrame.css) moves both over by its width and gap. */
+.sh-credit {
+  position: fixed;
+  z-index: var(--z-mapbtn);
+  /* On the row of the location button, just left of it, centred on its 44 px height. */
+  top: calc(var(--map-chrome-top) + 22px);
+  right: calc(
+    14px +
+    44px +
+    4px +
+    32px +
+    4px +
+    var(--mapstyle-shift, 0px) +
+    env(safe-area-inset-right, 0px)
+  );
+  /* Clear of a 44 px button on either side (the back button on a flight), wrapping between names. */
+  max-width: calc(
+    100vw -
+    166px -
+    var(--mapstyle-shift, 0px) -
+    env(safe-area-inset-left, 0px) -
+    env(safe-area-inset-right, 0px)
+  );
+  padding: 4px 0;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: right;
+  color: var(--ink-3);
+  /* Reads on any part of the map without a box: a soft halo in the map's own sea colour. */
+  text-shadow:
+    0 0 3px var(--map-sea),
+    0 0 1px var(--map-sea);
+  text-wrap: balance;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 400ms var(--ease-out);
+}
+/* Satellite: imagery is no sea colour, so the open credit is a glass card (the map buttons'
+ * glass) under the button row at the right, three or four lines at most. */
+.sh-credit.sh-credit--sat {
+  top: calc(var(--map-chrome-top) + 44px + 8px);
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  max-width: min(280px, calc(100vw - 28px));
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--ink-2);
+  text-shadow: none;
+  text-wrap: pretty;
+  transform: none;
+}
+.sh-credit__row {
+  display: block;
+}
+.sh-credit__row + .sh-credit__row {
+  margin-top: 3px;
+}
+.sh-credit-i--sat {
+  color: rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+.sh-credit--folded {
+  opacity: 0;
+  pointer-events: none;
+}
+/* The ⓘ: a bare glyph between the credit and the location button, with a full-size tap target. */
+.sh-credit-i {
+  position: fixed;
+  z-index: var(--z-mapbtn);
+  top: calc(var(--map-chrome-top) + 22px);
+  right: calc(14px + 44px + 4px + var(--mapstyle-shift, 0px) + env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  color: var(--ink-3);
+  filter: drop-shadow(0 0 2px var(--map-sea));
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(-50%);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+/* OpenStreetMap's credit must stay whole: wrap between names, never inside one. */
+.sh-credit__part {
+  white-space: nowrap;
+}
+.sh-frame--sheet-tall .sh-credit,
+.sh-frame--sheet-tall .sh-credit-i {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-contrast: more) {
+  .sh-credit,
+  .sh-credit-i {
+    color: var(--ink-2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-credit,
+  .sh-credit-i {
+    transition: none;
+  }
+}

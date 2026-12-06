@@ -1,0 +1,277 @@
+/* tokens.css: Jetward design tokens. Custom properties only.
+ *
+ * Loaded first (main.tsx), then base.css. test/tokens.test.ts parses this file: keep the two dark
+ * blocks identical and every block a flat list of declarations. */
+:root {
+  /* Surfaces */
+  --canvas: #f2f2f7; /* page background, home/detail sheet */
+  --card: #ffffff; /* grouped cards, the pass, passport pages */
+  --raised: #ffffff; /* modal rows, menus, segmented thumb */
+  --modal-bg: #f2f2f7;
+  --fill: color-mix(in srgb, var(--ink) 8%, transparent); /* chips, segmented track, icon discs */
+  --fill-2: color-mix(in srgb, var(--ink) 12%, transparent); /* pressed, progress track */
+  /* Text */
+  --ink: #1c1c1e;
+  --ink-2: #636366; /* secondary, meta, placeholders */
+  --ink-3: #8e8e93; /* disabled and decorative only */
+  --hairline: #d1d1d6;
+  /* Accent */
+  --accent: #007aff; /* strokes, glyphs, routes, progress (UI 3:1) */
+  --accent-text: #0062cc; /* blue text under 24 pt (4.5:1) */
+  --accent-fill: #0062cc; /* filled buttons */
+  --on-accent: #ffffff;
+  --accent-tint: color-mix(in srgb, var(--accent) 14%, transparent);
+  /* Status */
+  --ok: #1d7a35;
+  --ok-bg: #e4f5e9;
+  --live: #248a3d;
+  --warn: #9a4b00;
+  --warn-bg: #fff0d9;
+  --bad: #c4001a;
+  --bad-bg: #ffe7e5;
+  /* Map */
+  --map-sea: #e2e6eb;
+  --map-land: #fafafa;
+  --map-line: #cbd0d6;
+  --map-grid: color-mix(in srgb, var(--ink) 6%, transparent);
+  --map-label: #636366;
+  --map-label-strong: #1c1c1e;
+  --map-halo: #fafafa;
+  --map-route: var(--accent);
+  --map-route-todo: #76767a;
+  --map-apt-fill: #ffffff;
+  --map-apt-ring: #1c1c1e;
+  /* Stamp inks */
+  --ink-eu: #3f5a96;
+  --ink-ap: #a24b3a;
+  --ink-am: #2f7566;
+  --ink-afme: #8a6420;
+  /* Entry tiers: free = home, visa-free, eTA; easy = visa on arrival, eVisa */
+  --entry-free: #0e6f6a;
+  --entry-home: #073f3c; /* outline of the home countries */
+  --entry-easy: #7dbdb6;
+  --entry-req: #aab1ba;
+  --entry-none: #cf9a8f;
+  --entry-req-focus: #6b7480; /* required / none when their own chip is on */
+  --entry-none-focus: #b5654f;
+  /* Passport cover */
+  --cover: #2b2b2e;
+  --cover-edge: rgb(255 255 255 / 0.08);
+  --cover-mark: rgb(255 255 255 / 0.24);
+  --cover-ink: #ececf0;
+  --cover-hint: #a0a0a6;
+  /* Settings list icon tiles: white glyph on a colour square (decorative, the label names it) */
+  --tile-red: #ff3b30;
+  --tile-orange: #ff9500;
+  --tile-green: #34c759;
+  --tile-blue: #007aff;
+  --tile-indigo: #5856d6;
+  --tile-teal: #30b0c7;
+  --tile-purple: #af52de;
+  --tile-gray: #8e8e93;
+  --tile-glyph: #ffffff;
+  /* Glass (floating controls only) */
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-solid: #f7f7f9;
+  --glass-edge: rgb(0 0 0 / 0.08);
+  --scrim: rgb(0 0 0 / 0.3);
+  --statusbar-scrim: linear-gradient(rgb(0 0 0 / 0.28), transparent);
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 10px 28px rgb(0 0 0 / 0.14);
+  --shadow-sheet: 0 -4px 24px rgb(0 0 0 / 0.12);
+  --pass-shadow: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05)) drop-shadow(0 8px 18px rgb(0 0 0 / 0.08));
+  /* Type */
+  --font-ui: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --px: calc(1rem / 17); /* 1 pt that follows Dynamic Type */
+  --px-cap: min(calc(1rem / 17), 1.35px); /* display roles stop at 1.35x */
+  /* Space, radii, motion, layers */
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --r-joint: 4px;
+  --r-thumb: 7px;
+  --r-track: 9px;
+  --r-field: 12px;
+  --r-card: 16px;
+  --r-object: 22px;
+  --r-sheet: 30px;
+  /* The sheet's bottom corners: concentric with an iPhone screen's rounded corners at the 8 px
+   * inset, so the sheet's edge runs parallel to the glass. */
+  --r-sheet-bottom: 46px;
+  /* Top of the map buttons and credit. iOS 26+ Home Screen apps blur web content under the status
+   * bar (a system edge effect we can't turn off), so there they sit lower, clear of the blur. */
+  --map-chrome-top: calc(env(safe-area-inset-top, 0px) + 8px);
+  --r-pill: 999px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 160ms;
+  --dur-fast: 200ms;
+  --dur-mid: 280ms;
+  --dur-sheet: 420ms;
+  --dur-flip: 560ms;
+  --z-map: 0;
+  --z-mapbtn: 2;
+  --z-sheet: 3;
+  --z-chrome: 4;
+  --z-toast: 5;
+  --z-modal: 11;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #000000;
+    --card: #1c1c1e;
+    --raised: #2c2c2e;
+    --modal-bg: #1c1c1e;
+    --ink: #f2f2f7;
+    --ink-2: #98989f;
+    --ink-3: #6c6c70;
+    --hairline: #38383a;
+    --accent: #0a84ff;
+    --accent-text: #409cff;
+    --accent-fill: #0071e3;
+    --on-accent: #ffffff;
+    --ok: #30d158;
+    --ok-bg: #0f2a17;
+    --live: #30d158;
+    --warn: #ffb340;
+    --warn-bg: #2e2109;
+    --bad: #ff6961;
+    --bad-bg: #331311;
+    --map-sea: #0b0d10;
+    --map-land: #2b3039;
+    --map-line: #4a515c;
+    --map-label: #98989f;
+    --map-label-strong: #f2f2f7;
+    --map-halo: #2b3039;
+    --map-route-todo: #7c7d82;
+    --map-apt-fill: #1c1c1e;
+    --map-apt-ring: #f2f2f7;
+    --ink-eu: #8fa8dc;
+    --ink-ap: #e08f7e;
+    --ink-am: #7cc4ab;
+    --ink-afme: #d2aa5f;
+    --entry-free: #5cc4ba;
+    --entry-home: #9ee6de;
+    --entry-easy: #2e7c75;
+    --entry-req: #3a414b;
+    --entry-none: #6e3f38;
+    --entry-req-focus: #8a93a0;
+    --entry-none-focus: #c0705e;
+    --cover: #2c2c2e;
+    --cover-edge: rgb(255 255 255 / 0.14);
+    --cover-mark: rgb(255 255 255 / 0.22);
+    --glass: rgb(30 30 32 / 0.8);
+    --glass-solid: #1f1f22;
+    --glass-edge: rgb(255 255 255 / 0.1);
+    --scrim: rgb(0 0 0 / 0.48);
+    --statusbar-scrim: none;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow-2: 0 12px 30px rgb(0 0 0 / 0.55);
+    --shadow-sheet: 0 -4px 24px rgb(0 0 0 / 0.5);
+    --tile-red: #ff453a;
+    --tile-orange: #ff9f0a;
+    --tile-green: #30d158;
+    --tile-blue: #0a84ff;
+    --tile-indigo: #5e5ce6;
+    --tile-teal: #40c8e0;
+    --tile-purple: #bf5af2;
+    --tile-gray: #7c7c80;
+    --pass-shadow: none;
+    color-scheme: dark;
+  }
+}
+
+/* Settings chose dark: the same block, verbatim. */
+:root[data-theme="dark"] {
+  --canvas: #000000;
+  --card: #1c1c1e;
+  --raised: #2c2c2e;
+  --modal-bg: #1c1c1e;
+  --ink: #f2f2f7;
+  --ink-2: #98989f;
+  --ink-3: #6c6c70;
+  --hairline: #38383a;
+  --accent: #0a84ff;
+  --accent-text: #409cff;
+  --accent-fill: #0071e3;
+  --on-accent: #ffffff;
+  --ok: #30d158;
+  --ok-bg: #0f2a17;
+  --live: #30d158;
+  --warn: #ffb340;
+  --warn-bg: #2e2109;
+  --bad: #ff6961;
+  --bad-bg: #331311;
+  --map-sea: #0b0d10;
+  --map-land: #2b3039;
+  --map-line: #4a515c;
+  --map-label: #98989f;
+  --map-label-strong: #f2f2f7;
+  --map-halo: #2b3039;
+  --map-route-todo: #7c7d82;
+  --map-apt-fill: #1c1c1e;
+  --map-apt-ring: #f2f2f7;
+  --ink-eu: #8fa8dc;
+  --ink-ap: #e08f7e;
+  --ink-am: #7cc4ab;
+  --ink-afme: #d2aa5f;
+  --entry-free: #5cc4ba;
+  --entry-home: #9ee6de;
+  --entry-easy: #2e7c75;
+  --entry-req: #3a414b;
+  --entry-none: #6e3f38;
+  --entry-req-focus: #8a93a0;
+  --entry-none-focus: #c0705e;
+  --cover: #2c2c2e;
+  --cover-edge: rgb(255 255 255 / 0.14);
+  --cover-mark: rgb(255 255 255 / 0.22);
+  --glass: rgb(30 30 32 / 0.8);
+  --glass-solid: #1f1f22;
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --scrim: rgb(0 0 0 / 0.48);
+  --statusbar-scrim: none;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-2: 0 12px 30px rgb(0 0 0 / 0.55);
+  --shadow-sheet: 0 -4px 24px rgb(0 0 0 / 0.5);
+  --tile-red: #ff453a;
+  --tile-orange: #ff9f0a;
+  --tile-green: #30d158;
+  --tile-blue: #0a84ff;
+  --tile-indigo: #5e5ce6;
+  --tile-teal: #40c8e0;
+  --tile-purple: #bf5af2;
+  --tile-gray: #7c7c80;
+  --pass-shadow: none;
+  color-scheme: dark;
+}
+
+/* Increase Contrast. The dark overrides need the dark blocks' specificity, so they repeat. Glass
+ * falls back to --glass-solid with a 1px --ink-3 edge (ui/glass.css). */
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: #48484a;
+    --hairline: var(--ink-3);
+    --map-route-todo: var(--ink-2);
+  }
+  :root[data-theme="dark"] {
+    --ink-2: #aeaeb2;
+    --hairline: var(--ink-3);
+    --map-route-todo: var(--ink-2);
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink-2: #aeaeb2;
+    --hairline: var(--ink-3);
+    --map-route-todo: var(--ink-2);
+  }
+}
+
+@media (display-mode: standalone) and (pointer: coarse) {
+  :root {
+    --map-chrome-top: calc(env(safe-area-inset-top, 0px) + 44px);
+  }
+}
